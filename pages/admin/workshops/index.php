@@ -37,7 +37,7 @@ $workshops = select('workshops',$columns );
             <div class="sidebar-label">MENU PRINCIPAL</div>
 
             <nav class="sidebar-nav">
-                <a href="#" class="nav-link active">
+                <a href="../index.php" class="nav-link active">
                     <span>▦</span> Tableau de bord
                 </a>
                 <a href="../users/index.php" class="nav-link">
