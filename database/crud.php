@@ -2,13 +2,17 @@
 
 require __DIR__ . '/connection.php';
 
-function getAll($table)
+function select($table, $columns)
 {
+
+    // [  'price' ,  'location',  'description']
 
     try {
         $pdo = getDbConnection();
 
-        $sql = "SELECT * FROM $table;";
+        $columns = implode(',', $columns);
+
+        $sql = "SELECT $columns FROM $table;";
 
         $stmt = $pdo->query($sql);
         $stmt->execute();

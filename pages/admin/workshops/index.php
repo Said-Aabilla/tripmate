@@ -1,10 +1,18 @@
 <?php
 session_start();
 
+require __DIR__.'/../../../database/crud.php';
+
 if(!isset($_SESSION['user']) || $_SESSION['user']['role'] != 'admin'){
     header('Location: ../../auth/login.php');
     exit();
 }
+
+
+$columns = ['title',  'price' ,  'location',  'description'];
+
+$workshops = select('workshops',$columns );
+
 
 ?>
 <!DOCTYPE html>
@@ -122,97 +130,41 @@ if(!isset($_SESSION['user']) || $_SESSION['user']['role'] != 'admin'){
                     <table>
                         <thead>
                             <tr>
-                                <th>MEMBRE</th>
-                                <th>EMAIL</th>
-                                <th>RÔLE</th>
-                                <th>STATUT</th>
-                                <th>INSCRIPTION</th>
-                                <th>ACTIONS</th>
+                              <?php foreach($columns as $col): ?>
+                                  <th><?= $col ?></th>
+                              <?php endforeach; ?>
+
+                            <th> Actions</th>
+
                             </tr>
                         </thead>
 
                         <tbody>
 
-                            <tr>
-                                <td>
-                                    <div class="member-info">
-                                        <div class="member-avatar purple">S</div>
-                                        <strong>Sarah Martin</strong>
-                                    </div>
-                                </td>
-                                <td>sarah@example.com</td>
-                                <td><span class="role">membre</span></td>
-                                <td><span class="status active-status">Actif</span></td>
-                                <td>12/12/2026</td>
-                                <td>
-                                    <div class="actions">
-                                        <button type="button">Modifier</button>
-                                        <button type="button" class="action-btn ban-btn">Bannir</button>
-                                        <button type="button" class="action-btn delete-btn">Supprimer</button>
-                                    </div>
-                                </td>
-                            </tr>
+                             <?php foreach($workshops as $key => $wsp): ?>
+                                <tr>
 
-                            <tr>
-                                <td>
-                                    <div class="member-info">
-                                        <div class="member-avatar purple">A</div>
-                                        <strong>Ahmed Benali</strong>
-                                    </div>
-                                </td>
-                                <td>ahmed@example.com</td>
-                                <td><span class="role">admin</span></td>
-                                <td><span class="status active-status">Actif</span></td>
-                                <td>10/12/2026</td>
-                                <td>
-                                    <div class="actions">
-                                        <button type="button">Modifier</button>
-                                        <button type="button" class="action-btn ban-btn">Bannir</button>
-                                        <button type="button" class="action-btn delete-btn">Supprimer</button>
-                                    </div>
-                                </td>
-                            </tr>
+                                    <?php foreach($columns as $col): ?>
+                                     <td>
+                                        <div class="member-info">
+                                            <strong><?= $wsp[$col] ?></strong>
+                                        </div>
+                                    </td>
+                                    
+                                    <?php endforeach; ?>
+                                    
+                                    <td>
+                                        <div class="actions">
+                                            <button type="button">Modifier</button>
+                                            <button type="button" class="action-btn ban-btn">Bannir</button>
+                                            <button type="button" class="action-btn delete-btn">Supprimer</button>
+                                        </div>
+                                    </td>
+                                </tr>
 
-                            <tr>
-                                <td>
-                                    <div class="member-info">
-                                        <div class="member-avatar purple">M</div>
-                                        <strong>Mehdi Alaoui</strong>
-                                    </div>
-                                </td>
-                                <td>mehdi@example.com</td>
-                                <td><span class="role">membre</span></td>
-                                <td><span class="status banned-status">Banni</span></td>
-                                <td>08/12/2026</td>
-                                <td>
-                                    <div class="actions">
-                                        <button type="button">Modifier</button>
-                                        <button type="button" class="action-btn activate-btn">Débannir</button>
-                                        <button type="button" class="action-btn delete-btn">Supprimer</button>
-                                    </div>
-                                </td>
-                            </tr>
+                              <?php endforeach; ?>
 
-                            <tr>
-                                <td>
-                                    <div class="member-info">
-                                        <div class="member-avatar purple">N</div>
-                                        <strong>Nadia Karim</strong>
-                                    </div>
-                                </td>
-                                <td>nadia@example.com</td>
-                                <td><span class="role">membre</span></td>
-                                <td><span class="status inactive-status">Inactif</span></td>
-                                <td>05/12/2026</td>
-                                <td>
-                                    <div class="actions">
-                                        <button type="button">Modifier</button>
-                                        <button type="button" class="action-btn ban-btn">Bannir</button>
-                                        <button type="button" class="action-btn delete-btn">Supprimer</button>
-                                    </div>
-                                </td>
-                            </tr>
-
+                     
                         </tbody>
                     </table>
 
