@@ -25,7 +25,7 @@ a{color:var(--teal)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 h1,h2,h3{line-height:1.2;margin:0 0 .5em;letter-spacing:-.01em}
 h1{font-size:clamp(1.8rem,3.5vw,2.6rem)}
-h2{font-size:1.3rem}
+h2{font-size:1.15rem}
 h3{font-size:1.05rem}
 p{margin:0 0 1em}
 code,pre,kbd{font-family:Consolas,"Cascadia Code",Menlo,monospace;font-size:.92em}
@@ -46,11 +46,9 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;paddi
 .results a:hover,.results a.sel{background:var(--mint)}
 .results small,.results p{color:var(--muted)}
 .results p{margin:0;padding:12px 14px}
-.levels{display:flex;background:#0a262b;border-radius:10px;padding:3px;margin-left:auto}
-.levels button{border:0;background:none;color:#c4d8d6;padding:5px 11px;border-radius:8px;font-size:.9rem}
-.levels button[aria-pressed=true]{background:#7ddecf;color:#0a262b;font-weight:700}
 .iconbtn{border:1px solid #2f5a60;background:none;color:#fff;border-radius:10px;padding:6px 11px}
 #menuBtn{display:none}
+#themeBtn{margin-left:auto}
 .layout{display:grid;grid-template-columns:290px minmax(0,1fr)}
 aside{position:sticky;top:var(--top,60px);height:calc(100vh - var(--top,60px));overflow:auto;border-right:1px solid var(--line);padding:18px 14px 40px;background:var(--panel)}
 .progress{padding:4px 8px 14px;font-size:.88rem;color:var(--muted)}
@@ -64,7 +62,6 @@ aside a:hover{background:var(--soft)}
 aside a.active{background:var(--mint);color:var(--teal2);font-weight:700}
 aside a .dot{flex:none;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted);opacity:.6}
 aside a.done .dot{background:var(--ok);border-color:var(--ok);opacity:1}
-aside a.off{opacity:.45}
 main{padding:32px clamp(16px,4vw,56px) 80px;max-width:1040px;width:100%;margin:0 auto}
 .fade{animation:fade .25s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -78,14 +75,13 @@ main{padding:32px clamp(16px,4vw,56px) 80px;max-width:1040px;width:100%;margin:0
 .eyebrow{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:8px}
 .hero .eyebrow{color:#ffc59e}
 .lead{font-size:1.15rem;color:var(--muted);max-width:70ch}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px;box-shadow:var(--shadow)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px;box-shadow:var(--shadow)}
 .card>:last-child{margin-bottom:0}
+.card ul.params{margin:0 0 10px;padding-left:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-bottom:28px}
 .tile{display:block;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s}
 .tile:hover{transform:translateY(-2px);border-color:var(--teal)}
-.tile[aria-pressed=true]{border:2px solid var(--teal);background:var(--mint);padding:15px}
 .tile b{display:block;margin-bottom:4px}
-.tile span{color:var(--muted);font-size:.92rem}
 .btn{display:inline-block;border:0;border-radius:10px;background:var(--teal);color:#fff;padding:8px 16px;font-weight:600;text-decoration:none}
 [data-theme=dark] .btn{color:#0a1416}
 .btn:hover{background:var(--teal2)}
@@ -93,14 +89,9 @@ main{padding:32px clamp(16px,4vw,56px) 80px;max-width:1040px;width:100%;margin:0
 .btn.warn{background:var(--bad)}
 .btn:disabled{opacity:.45;cursor:default}
 .hero .btn{background:#fff;color:#10343a}
-.note{border-left:4px solid var(--teal);background:var(--mint);border-radius:0 12px 12px 0;padding:14px 18px;margin:0 0 20px}
-.note b.t{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
-.note p:last-child,.note ul:last-child{margin:0}
-.note.analogy{border-color:#c98a12;background:#fbf0d6}
+.note{border-left:4px solid var(--teal);background:var(--mint);border-radius:0 10px 10px 0;padding:10px 16px;margin:0 0 14px}
+.note b.t{margin-right:6px}
 .note.pitfall{border-color:var(--accent);background:var(--accentsoft)}
-.note.deep{border-color:#6b5bb5;background:#ece9f8}
-[data-theme=dark] .note.analogy{background:#352c17}
-[data-theme=dark] .note.deep{background:#27243d}
 .tag{display:inline-block;font-size:.78rem;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--muted);margin:0 6px 6px 0}
 .tags a.tag{text-decoration:none;color:var(--teal);background:var(--mint)}
 .sig{font-family:Consolas,monospace;font-size:clamp(1.3rem,3vw,1.9rem);overflow-wrap:anywhere}
@@ -115,11 +106,9 @@ pre.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
 .out{border:1px dashed var(--line);border-top:0;border-radius:0 0 12px 12px;padding:10px 16px;background:var(--soft);font-family:Consolas,monospace;white-space:pre-wrap;margin:-16px 0 16px;overflow-wrap:anywhere}
 .out::before{content:"Résultat";display:block;font:700 .72rem "Segoe UI",sans-serif;text-transform:uppercase;color:var(--muted);letter-spacing:.06em}
 .hasout pre{border-radius:12px 12px 0 0}
-.lines{background:var(--code);border-radius:12px;padding:10px;margin-bottom:16px;overflow:auto}
-.lines button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--codeink);font-family:Consolas,monospace;white-space:pre;padding:3px 10px;border-radius:6px;font-size:.92rem}
-.lines button:hover{background:#213b42}
-.lines button.on{background:#2c5560}
-.explain{min-height:3.2em;padding:10px 14px;background:var(--mint);border-radius:10px;margin-bottom:16px}
+.lines{background:var(--code);border-radius:12px;padding:10px;overflow:auto}
+.lines div{color:var(--codeink);font-family:Consolas,monospace;white-space:pre;padding:3px 10px;border-radius:6px;font-size:.92rem}
+.lines div.on{background:#2c5560}
 
 /* Demo */
 .demo{border:2px solid var(--mint)}
@@ -139,10 +128,6 @@ th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);verti
 th{background:var(--soft);font-size:.82rem}
 tr.hl td{background:var(--mint)}
 tr.dim td{opacity:.35}
-.flow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.flow button{flex:1;min-width:110px;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px;font-weight:600;font-size:.9rem;transition:.2s}
-.flow button.on{border-color:var(--teal);background:var(--teal);color:#fff;transform:translateY(-3px)}
-[data-theme=dark] .flow button.on{color:#0a1416}
 .seats{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
 .seats i{width:22px;height:22px;border-radius:6px;background:var(--line)}
 .seats i.a{background:var(--teal)}.seats i.b{background:var(--accent)}.seats i.x{background:var(--bad)}
@@ -176,9 +161,12 @@ main details.more>summary{cursor:pointer;font-weight:600;color:var(--teal);paddi
 .steps li{counter-increment:s;padding:6px 0 6px 40px;position:relative}
 .steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:26px;height:26px;border-radius:50%;background:var(--mint);color:var(--teal2);text-align:center;font-weight:700;font-size:.85rem;line-height:26px}
 .steps li.done::before{content:"✓";background:var(--ok);color:var(--panel)}
-.native{margin-bottom:14px}
-.native.hit{border-color:var(--accent);box-shadow:0 0 0 3px var(--accentsoft)}
-.native h3{font-family:Consolas,monospace}
+.native td:first-child{width:40%}
+.native td:first-child b{font-family:Consolas,monospace}
+.native td:first-child div{color:var(--muted);font-size:.9rem}
+.native code{white-space:pre-wrap}
+.native tr.hit td{background:var(--accentsoft)}
+.native .res{color:var(--ok)}
 .use{font-size:.88rem}
 .use code{white-space:pre-wrap}
 pre{padding-right:70px}
@@ -190,10 +178,7 @@ pre{padding-right:70px}
   aside{position:fixed;left:0;top:0;bottom:0;height:auto;width:290px;z-index:30;transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility .2s;box-shadow:0 0 40px rgba(0,0,0,.3)}
   aside.open{transform:none;visibility:visible}
   .top{position:static}
-  .levels{margin-left:0;width:100%;order:3}
-  #themeBtn{margin-left:auto}
   .search{order:2;flex-basis:100%;max-width:none}
-  .levels button{flex:auto;padding:5px 6px;font-size:.85rem}
   .hero{padding:26px}
 }
 </style>
@@ -206,7 +191,6 @@ pre{padding-right:70px}
     <input type="text" id="q" placeholder="Chercher un concept, une fonction…  ( / )" autocomplete="off" aria-label="Rechercher">
     <div class="results" id="results"></div>
   </div>
-  <div class="levels" id="levels" role="group" aria-label="Parcours"></div>
   <button class="iconbtn" id="themeBtn" aria-label="Changer de thème">◐</button>
 </header>
 <div class="layout">
@@ -217,417 +201,391 @@ pre{padding-right:70px}
 "use strict";
 const R = String.raw;
 const CONCEPTS = [
-/* ---------------- Bases ---------------- */
-{id:'architecture',cat:'Démarrer',lvl:0,title:'L’architecture du projet',
-simple:'Le code est rangé dans des dossiers. Chaque dossier a un seul rôle, comme les pièces d’une maison.',
-analogy:'Dans un restaurant, la salle accueille les clients (les pages), la cuisine prépare (les fonctions) et le garde-manger stocke (la base de données).',
-explain:'Une page PHP reçoit la demande du navigateur. Elle vérifie l’accès avec <code>includes/helpers.php</code>, contrôle le formulaire avec <code>includes/validation.php</code>, puis appelle <code>database/crud.php</code> ou <code>database/queries.php</code> pour parler à PostgreSQL. Enfin elle affiche le HTML entre <code>header.php</code> et <code>footer.php</code>.',
-lines:[['require_once __DIR__ . \'/../../includes/helpers.php\';','1. On charge les fonctions utiles.'],['requireLogin();','2. On vérifie que la personne est connectée.'],['$user = currentUser();','3. On récupère cette personne.'],['$excursions = getMemberExcursions($user[\'id\']);','4. On demande ses excursions à la base.'],['require __DIR__ . \'/../../includes/header.php\';','5. On commence l’affichage.']],
-code:R`tripmate/
-├── auth/        connexion, inscription, déconnexion
-├── public/      pages visibles par tout le monde
-├── pages/       pages réservées (member/ et admin/)
-├── includes/    fonctions partagées, haut et bas de page
-├── database/    connexion, CRUD, requêtes, SQL
-└── docs/        modèle de données et ce guide`,
-pitfall:'Écrire du SQL directement au milieu du HTML. Le code devient vite illisible et difficile à corriger.',
-deep:'C’est une architecture en couches simplifiée. Le contrôleur et la vue partagent le même fichier, et la couche d’accès aux données est isolée. Un framework MVC (Laravel, Symfony) séparerait aussi le contrôleur de la vue.',
-task:'Ajoute une page « À propos » dans <code>public/</code> qui réutilise le header et le footer.',
-demo:'archi',fns:['requireLogin','getMemberExcursions','getDbConnection'],
-quiz:['Dans quel dossier se trouvent les fonctions qui interrogent la base ?',['public/','database/','auth/'],1,'database/ regroupe la connexion, le CRUD et les requêtes.']},
+/* Tous les champs sauf id, cat, title, simple, explain et fns sont facultatifs. */
 
-{id:'variables',cat:'Démarrer',lvl:0,title:'Variables, tableaux et conditions',
-simple:'Une variable est une boîte avec un nom. Un tableau range plusieurs valeurs. <code>if</code> choisit quoi faire.',
-analogy:'Un tableau associatif ressemble à une fiche d’identité : chaque information a une étiquette, par exemple « titre » ou « prix ».',
-explain:'Les variables commencent par <code>$</code>. Le point <code>.</code> colle deux textes. <code>===</code> compare la valeur et le type, <code>==</code> compare seulement la valeur. <code>&&</code> veut dire « et », <code>||</code> veut dire « ou », <code>!</code> veut dire « non ».',
-lines:[['$title = \'Atlas\';','On range le texte Atlas dans $title.'],['$excursion = [\'title\' => $title, \'capacity\' => 12];','Un tableau associatif : chaque valeur a une clé.'],['if ($excursion[\'capacity\'] > 10) {','Si la capacité dépasse 10…'],['    echo \'Grand groupe : \' . $excursion[\'title\'];','…on affiche ce texte.'],['}','Fin du bloc.']],
-code:R`$prices = [90, 180, 0];
-$total = 0;
-foreach ($prices as $price) {
+/* ---------------- Bases ---------------- */
+{id:'architecture',cat:'Démarrer',title:'L’architecture du projet',
+simple:`Chaque dossier a un rôle : les pages reçoivent les demandes, les fonctions travaillent, la base stocke.`,
+explain:`Une page vérifie l’accès (<code>includes/helpers.php</code>), contrôle le formulaire (<code>includes/validation.php</code>), interroge la base via <code>database/</code>, puis affiche le HTML entre <code>header.php</code> et <code>footer.php</code>.`,
+code:R`auth/        connexion, inscription, déconnexion
+public/      pages visibles par tous
+pages/       pages réservées (member/ et admin/)
+includes/    fonctions partagées, haut et bas de page
+database/    connexion, CRUD, requêtes, SQL
+docs/        modèle de données et ce guide`,
+code2:R`// pages/member/index.php
+require_once __DIR__ . '/../../includes/helpers.php';
+requireLogin();                                  // connecté ?
+$user = currentUser();                           // qui est-ce ?
+$excursions = getMemberExcursions($user['id']);  // données
+require __DIR__ . '/../../includes/header.php';  // affichage`,
+pitfall:`Écrire du SQL au milieu du HTML rend le code difficile à corriger.`,
+fns:['requireLogin','getMemberExcursions','getDbConnection']},
+
+{id:'variables',cat:'Démarrer',title:'Variables, tableaux et conditions',
+simple:`Une variable garde une valeur, un tableau en garde plusieurs, <code>if</code> choisit quoi faire.`,
+explain:`<code>.</code> colle deux textes. <code>===</code> compare valeur et type, <code>==</code> la valeur seule. <code>&&</code> = et, <code>||</code> = ou, <code>!</code> = non. <code>(int) "12"</code> convertit en entier.`,
+code:R`$excursion = ['title' => 'Atlas', 'capacity' => 12]; // clé => valeur
+
+if ($excursion['capacity'] > 10) {
+    echo 'Grand groupe : ' . $excursion['title'];
+}`,out:'Grand groupe : Atlas',
+code2:R`$total = 0;
+foreach ([90, 180, 0] as $price) {
     $total = $total + $price;
 }
-echo $total;`,out:'270',
-pitfall:'Confondre <code>=</code> (ranger une valeur) et <code>==</code> (comparer).',
-deep:'<code>(int) "12"</code> convertit en entier. Depuis PHP 8, <code>0 == "abc"</code> vaut false, mais <code>"12" == 12</code> vaut true. C’est pratique pour comparer un id venu de l’URL avec un id venu de la base.',
-task:'Écris une boucle qui affiche seulement les excursions gratuites d’un tableau.',
-demo:'vars',fns:['formatPrice','difficultyLabel'],
-quiz:['Que vaut $e[\'price\'] si $e = [\'price\' => 90] ?',['price','90','null'],1,'On lit la valeur rangée sous la clé price.']},
+echo $total;`,out2:'270',
+pitfall:`Confondre <code>=</code> (affecter) et <code>==</code> (comparer).`,
+task:`Écris une boucle qui affiche seulement les excursions gratuites d’un tableau.`,
+fns:['formatPrice','difficultyLabel']},
 
-{id:'fonctions',cat:'Démarrer',lvl:0,title:'Écrire et appeler une fonction',
-simple:'Une fonction est une recette à qui on donne un nom. On lui donne des ingrédients (paramètres) et elle rend un plat (return).',
-analogy:'Une machine à café : tu mets une pièce et tu choisis, elle te rend un café. Tu n’as pas besoin de savoir comment elle marche à chaque fois.',
-explain:'On définit une fonction une fois avec <code>function</code>, puis on l’appelle autant qu’on veut. <code>return</code> renvoie le résultat et quitte la fonction. Un paramètre peut avoir une valeur par défaut : <code>$default = \'\'</code>.',
-lines:[['function formatPrice($price)','La fonction s’appelle formatPrice et attend un prix.'],['{','Début de la recette.'],['    if ($price == 0) {','Si le prix vaut 0…'],['        return \'Gratuit\';','…on renvoie Gratuit et on s’arrête là.'],['    }',''],['    return number_format($price, 2, \',\', \' \') . \' MAD\';','Sinon on renvoie le prix mis en forme.'],['}','']],
-code:R`function hello($name, $greeting = 'Bonjour')
+{id:'fonctions',cat:'Démarrer',title:'Écrire et appeler une fonction',
+simple:`Une fonction est un bloc de code nommé : elle reçoit des paramètres et renvoie un résultat.`,
+explain:`On la définit une fois et on l’appelle autant qu’on veut. <code>return</code> renvoie le résultat et quitte la fonction. Un paramètre peut avoir une valeur par défaut. Une variable <code>static</code> garde sa valeur entre deux appels, comme la connexion dans <code>getDbConnection()</code>.`,
+code:R`function formatPrice($price)
+{
+    if ($price == 0) {
+        return 'Gratuit'; // on s'arrête ici
+    }
+    return number_format($price, 2, ',', ' ') . ' MAD';
+}
+echo formatPrice(180);`,out:'180,00 MAD',
+code2:R`function hello($name, $greeting = 'Bonjour')
 {
     return $greeting . ' ' . $name;
 }
 echo hello('Salma') . "\n";
-echo hello('Salma', 'Salut');`,out:'Bonjour Salma\nSalut Salma',
-pitfall:'Appeler <code>formatPrice(90);</code> sans <code>echo</code> ni variable : le résultat est perdu.',
-deep:'Une variable <code>static</code> dans une fonction survit entre deux appels. <code>getDbConnection()</code> s’en sert pour réutiliser la même connexion, ce qui est indispensable pour les transactions.',
-task:'Écris <code>seatsLabel($left)</code> qui renvoie « Complet », « Dernière place » ou « N places ».',
-demo:'price',fns:['formatPrice','getDbConnection'],
-quiz:['Que fait return dans une fonction ?',['Il affiche le texte','Il renvoie une valeur et quitte la fonction','Il relance la fonction'],1,'return donne le résultat à celui qui a appelé la fonction.']},
+echo hello('Salma', 'Salut');`,out2:'Bonjour Salma\nSalut Salma',
+pitfall:`<code>formatPrice(90);</code> seul n’affiche rien : il faut <code>echo</code> ou une variable.`,
+task:`Écris <code>seatsLabel($left)</code> qui renvoie « Complet », « Dernière place » ou « N places ».`,
+fns:['formatPrice','getDbConnection'],
+quiz:['Qu’affiche ce code : function f() { return 1; return 2; } echo f();',['1','2','12'],0,'Le premier return quitte la fonction.']},
 
-{id:'includes',cat:'Démarrer',lvl:0,title:'Inclure des fichiers',
-simple:'<code>require</code> colle le contenu d’un autre fichier à l’endroit où on l’écrit.',
-analogy:'C’est comme assembler un puzzle : le haut de page, le contenu, puis le bas de page.',
-explain:'<code>require_once</code> charge un fichier une seule fois, idéal pour les fonctions. <code>__DIR__</code> est le dossier du fichier actuel et <code>..</code> remonte d’un dossier. Le fichier inclus voit les variables de la page, comme <code>$pageTitle</code>.',
-lines:[['$pageTitle = \'Mes excursions\';','On prépare une variable.'],['require __DIR__ . \'/../../includes/header.php\';','header.php est inséré ici et peut lire $pageTitle.']],
-code:R`// Depuis pages/member/index.php
-require_once __DIR__ . '/../../database/crud.php';
-// ../ remonte dans pages/
-// ../../ remonte à la racine du projet`,
-pitfall:'Réutiliser le même nom de variable dans <code>header.php</code> et dans la page. C’est pour ça que le header utilise <code>$loggedInUser</code>.',
-deep:'<code>require</code> arrête tout si le fichier manque, <code>include</code> continue avec un avertissement. Dans un gros projet, l’autoloader de Composer remplace ces inclusions.',
-task:'Ajoute le nom de l’utilisateur connecté dans le menu de <code>header.php</code>.',
-demo:'include',fns:['currentUser','clearFormValues'],
-quiz:['Pourquoi utiliser require_once pour helpers.php ?',['Pour aller plus vite en HTML','Pour ne pas définir deux fois les mêmes fonctions','Pour cacher le fichier'],1,'Définir deux fois la même fonction provoque une erreur fatale.']},
+{id:'includes',cat:'Démarrer',title:'Inclure des fichiers',
+simple:`<code>require</code> insère le contenu d’un autre fichier.`,
+explain:`<code>require_once</code> ne charge un fichier qu’une fois, pour ne pas redéfinir ses fonctions. <code>__DIR__</code> est le dossier courant, <code>..</code> remonte d’un cran. Le fichier inclus voit les variables de la page. Si le fichier manque, <code>require</code> arrête le script.`,
+code:R`// Dans pages/member/index.php
+require_once __DIR__ . '/../../database/crud.php'; // ../../ = racine
 
-{id:'template',cat:'Démarrer',lvl:0,title:'Mélanger PHP et HTML',
-simple:'Dans le HTML, <code>&lt;?= ... ?&gt;</code> affiche une valeur. <code>foreach</code> répète un bloc pour chaque élément.',
-analogy:'Le HTML est un formulaire imprimé avec des trous. PHP remplit les trous avant d’envoyer la feuille.',
-explain:'<code>&lt;?= $x ?&gt;</code> est le raccourci de <code>&lt;?php echo $x; ?&gt;</code>. Dans les vues, on utilise la syntaxe <code>if (...): ... endif;</code> et <code>foreach (...): ... endforeach;</code>, plus lisible que les accolades.',
-lines:[['<?php foreach ($excursions as $excursion): ?>','Pour chaque excursion…'],['    <h2><?= escapeHtml($excursion[\'title\']) ?></h2>','…on écrit un titre HTML.'],['<?php endforeach; ?>','Fin de la répétition.']],
-code:R`<?php if (empty($excursions)): ?>
-    <p>Aucune excursion.</p>
-<?php else: ?>
-    <p>Il y a des excursions.</p>
-<?php endif; ?>`,
-pitfall:'Oublier <code>endforeach;</code> ou les deux-points après <code>if (...)</code>.',
-deep:'Le navigateur ne reçoit jamais le code PHP, seulement le HTML produit. Les commentaires <code>&lt;!-- --&gt;</code> sont visibles dans le code source, les commentaires <code>//</code> de PHP ne le sont pas.',
-task:'Affiche un badge « Complet » sur les cartes dont toutes les places sont prises.',
-demo:'loop',fns:['escapeHtml'],
-quiz:['Que remplace <?= $x ?> ?',['<?php echo $x; ?>','<?php if ($x): ?>','<?php return $x; ?>'],0,'C’est un raccourci pour echo.']},
+$pageTitle = 'Mes excursions';
+require __DIR__ . '/../../includes/header.php';    // lit $pageTitle`,
+pitfall:`Réutiliser le même nom de variable dans <code>header.php</code> et dans la page. D’où <code>$loggedInUser</code> dans le header.`,
+fns:['currentUser','clearFormValues']},
 
-{id:'http',cat:'Démarrer',lvl:0,title:'GET, POST et formulaires',
-simple:'Le navigateur pose une question au serveur. GET sert à lire, POST sert à envoyer ou modifier.',
-analogy:'GET, c’est demander le menu. POST, c’est passer commande.',
-explain:'En GET, les données sont dans l’URL (<code>?id=3</code>) et se lisent dans <code>$_GET</code>. En POST, elles voyagent dans le corps de la requête et se lisent dans <code>$_POST</code>. La clé correspond à l’attribut <code>name</code> du champ. <code>$_GET[\'q\'] ?? \'\'</code> donne <code>\'\'</code> si la clé n’existe pas.',
-lines:[['if ($_SERVER[\'REQUEST_METHOD\'] === \'POST\') {','Le formulaire a-t-il été envoyé ?'],['    $title = trim($_POST[\'title\'] ?? \'\');','On lit le champ name="title" et on enlève les espaces autour.'],['}','']],
-code:R`<form method="GET" action="index.php">
-    <input name="q" value="atlas">
-</form>
-<!-- URL obtenue : index.php?q=atlas -->`,out:"$_GET['q'] vaut 'atlas'",
-pitfall:'Mettre un <code>id</code> sur le champ mais oublier <code>name</code> : PHP ne reçoit rien.',
-deep:'GET doit rester sans effet de bord. Pour un projet en production, on ajoute un jeton CSRF aux formulaires POST afin qu’un autre site ne puisse pas les soumettre à la place de l’utilisateur.',
-task:'Ajoute un filtre « prix maximum » en GET sur l’accueil.',
+{id:'template',cat:'Démarrer',title:'Mélanger PHP et HTML',
+simple:`<code>&lt;?= ... ?&gt;</code> affiche une valeur dans le HTML, <code>foreach</code> répète un bloc.`,
+explain:`<code>&lt;?= $x ?&gt;</code> équivaut à <code>&lt;?php echo $x; ?&gt;</code>. Dans les vues, <code>if (...): ... endif;</code> et <code>foreach (...): ... endforeach;</code> remplacent les accolades. Le navigateur ne reçoit que le HTML produit.`,
+pitfall:`Oublier <code>endforeach;</code> ou les deux-points après <code>if (...)</code>.`,
+task:`Affiche un badge « Complet » sur les cartes dont toutes les places sont prises.`,
+demo:'loop',fns:['escapeHtml']},
+
+{id:'http',cat:'Démarrer',title:'GET, POST et formulaires',
+simple:`GET sert à lire, POST à envoyer ou modifier.`,
+explain:`GET met les données dans l’URL (<code>$_GET</code>), POST dans le corps de la requête (<code>$_POST</code>). La clé est l’attribut <code>name</code> du champ. <code>?? ''</code> fournit une valeur si la clé manque.`,
+code:R`if ($_SERVER['REQUEST_METHOD'] === 'POST') { // formulaire envoyé ?
+    $title = trim($_POST['title'] ?? '');    // <input name="title">
+}`,
+pitfall:`Mettre un <code>id</code> sans <code>name</code> : PHP ne reçoit rien.`,
+task:`Ajoute un filtre « prix maximum » en GET sur l’accueil.`,
 demo:'http',fns:['isValidId','getPublicExcursions'],
-quiz:['Quelle méthode choisir pour supprimer une excursion ?',['GET','POST'],1,'POST est fait pour les actions qui modifient des données.']},
+quiz:['Quelle méthode choisir pour supprimer une excursion ?',['GET, avec l’id dans l’URL','POST, avec un formulaire'],1,'POST est réservé aux actions qui modifient des données.']},
 
-{id:'docker',cat:'Démarrer',lvl:1,title:'Docker et variables d’environnement',
-simple:'Docker lance PHP et PostgreSQL dans des boîtes prêtes à l’emploi. Pas besoin de tout installer à la main.',
-analogy:'Un conteneur, c’est une valise déjà préparée : elle contient la même chose sur tous les ordinateurs.',
-explain:'<code>Dockerfile</code> décrit l’image PHP. <code>docker-compose.yml</code> lance trois services : web, db et pgadmin. Le fichier <code>.env</code> contient la configuration, lue en PHP avec <code>getenv()</code>.',
-lines:[['web:','Le service qui sert le site.'],['  ports:','On ouvre un port.'],['    - "8080:80"','Le port 8080 de ton PC mène au port 80 du conteneur.'],['  env_file:','Les variables secrètes…'],['    - .env','…viennent de ce fichier.']],
-code:R`copy .env.example .env
+{id:'docker',cat:'Démarrer',title:'Docker et variables d’environnement',
+simple:`Docker lance PHP et PostgreSQL dans des conteneurs prêts à l’emploi.`,
+explain:`<code>Dockerfile</code> décrit l’image PHP. <code>docker-compose.yml</code> lance trois services : <code>web</code> (8080), <code>db</code> (5432) et <code>pgadmin</code> (8081). La configuration de <code>.env</code> se lit en PHP avec <code>getenv()</code>. <code>init.sql</code> ne s’exécute que sur un volume vide.`,
+code:R`web:
+  ports:
+    - "8080:80"   # port du PC : port du conteneur
+  env_file:
+    - .env        # configuration hors du code`,
+code2:R`copy .env.example .env
 docker compose up --build
-docker compose down`,
-pitfall:'Écrire <code>localhost</code> comme hôte de la base. Dans Docker, l’hôte est le nom du service : <code>db</code>.',
-deep:'<code>init.sql</code> n’est exécuté que si le volume est vide. <code>docker compose down -v</code> supprime le volume et donc toutes les données.',
-task:'Change le port du site en 8090 et vérifie que tout fonctionne.',
-demo:'docker',fns:['getDbConnection'],
-quiz:['Où sont rangés les identifiants de la base ?',['Dans connection.php','Dans .env','Dans le HTML'],1,'.env n’est pas versionné, les secrets restent hors du code.']},
+docker compose down
+docker compose down -v   # efface aussi les données`,
+pitfall:`Utiliser <code>localhost</code> comme hôte de la base. Dans Docker, c’est le nom du service : <code>db</code>.`,
+fns:['getDbConnection']},
 
 /* ---------------- Web ---------------- */
-{id:'sessions',cat:'Web et sécurité',lvl:0,title:'Les sessions',
-simple:'Une session est la mémoire du serveur pour un visiteur. Elle permet de rester connecté d’une page à l’autre.',
-analogy:'C’est le vestiaire : tu reçois un ticket (le cookie) et tes affaires restent gardées côté serveur.',
-explain:'<code>session_start()</code> ouvre la session. On lit et on écrit dans <code>$_SESSION</code>. <code>unset()</code> retire une valeur et <code>session_destroy()</code> supprime toute la session.',
-lines:[['session_start();','On ouvre la mémoire.'],['$_SESSION[\'user\'] = [\'id\' => 2];','On mémorise l’utilisateur.'],['// Sur une autre page :',''],['echo $_SESSION[\'user\'][\'id\'];','La valeur est toujours là.']],
-code:R`$_SESSION = [];
+{id:'sessions',cat:'Web et sécurité',title:'Les sessions',
+simple:`La session est la mémoire du serveur pour un visiteur, d’une page à l’autre.`,
+explain:`<code>session_start()</code> ouvre la session avant tout affichage, <code>$_SESSION</code> contient les données, <code>unset()</code> en retire une, <code>session_destroy()</code> supprime tout. Les données restent sur le serveur ; le navigateur ne garde qu’un identifiant dans un cookie.`,
+code:R`session_start();
+$_SESSION['user'] = ['id' => 2];
+
+// Sur une autre page
+echo $_SESSION['user']['id']; // 2
+
+// Déconnexion
+$_SESSION = [];
 session_destroy();`,
-pitfall:'Stocker le mot de passe ou trop de données dans la session.',
-deep:'<code>session_regenerate_id(true)</code> à la connexion empêche la fixation de session. <code>session_start()</code> doit être appelé avant tout affichage, car il envoie un cookie dans les en-têtes HTTP.',
-task:'Compte le nombre de pages vues par le visiteur avec la session.',
+pitfall:`Stocker un mot de passe ou trop de données en session.`,
 demo:'session',fns:['currentUser','loginUser'],
-quiz:['Où sont stockées les données de $_SESSION ?',['Sur le serveur','Dans l’URL','Dans le CSS'],0,'Le navigateur ne garde que l’identifiant dans un cookie.']},
+quiz:['Que garde le navigateur pendant une session ?',['Tout le contenu de $_SESSION','Seulement un identifiant dans un cookie','Le mot de passe chiffré'],1,'Les données restent sur le serveur.']},
 
-{id:'flash',cat:'Web et sécurité',lvl:1,title:'Redirections et messages flash',
-simple:'Après une action, on redirige vers une autre page. Un message flash survit juste le temps d’être lu une fois.',
-analogy:'Un post-it laissé sur la porte : la personne suivante le lit puis le jette.',
-explain:'<code>redirect()</code> envoie l’en-tête <code>Location</code> puis arrête le script avec <code>exit()</code>. Rediriger après un POST évite de renvoyer le formulaire quand on actualise la page. <code>saveFormValues()</code> et <code>saveFormErrors()</code> suivent la même idée quand le traitement est dans un autre fichier.',
-lines:[['setFlash(\'success\', \'Réservation confirmée.\');','On dépose le message dans la session.'],['redirect(\'reservations.php\');','On change de page.'],['// Dans header.php de la page suivante :',''],['$flashSuccess = getFlash(\'success\');','On lit le message et il est effacé.']],
-code:R`saveFormValues($data);
-saveFormErrors($errors);
-redirect('login.php');`,
-pitfall:'Oublier <code>exit()</code> après <code>header()</code> : la suite du script s’exécute quand même.',
-deep:'Ce modèle s’appelle Post/Redirect/Get. Quand le formulaire est traité dans la même page, on réaffiche directement <code>$form</code> en cas d’erreur et on ne redirige qu’en cas de succès.',
-task:'Ajoute un message flash « Vous êtes déconnecté » après la déconnexion.',
+{id:'flash',cat:'Web et sécurité',title:'Redirections et messages flash',
+simple:`Après une action, on redirige. Un message flash survit juste le temps d’être lu une fois.`,
+explain:`<code>redirect()</code> envoie l’en-tête <code>Location</code> puis <code>exit()</code>. Rediriger après un POST (Post/Redirect/Get) évite de renvoyer le formulaire en actualisant. <code>saveFormValues()</code> et <code>saveFormErrors()</code> appliquent la même idée aux formulaires traités dans un autre fichier.`,
+code:R`setFlash('success', 'Réservation confirmée.'); // déposé en session
+redirect('reservations.php');
+
+// Dans header.php de la page suivante
+$flashSuccess = getFlash('success');           // lu puis effacé`,
+pitfall:`Oublier <code>exit()</code> après <code>header()</code> : la suite du script s’exécute.`,
 demo:'flash',fns:['redirect','setFlash','getFlash','saveFormValues','formValue'],
-quiz:['Combien de fois un message flash s’affiche-t-il ?',['Une fois','Toujours','Jamais'],0,'getFlash() l’efface après lecture.']},
+quiz:["Que se passe-t-il ici : header('Location: index.php'); delete('users', ['id' => 2]);",['La redirection annule la suppression','L’utilisateur 2 est supprimé','PHP s’arrête sur une erreur'],1,'Sans exit(), le script continue après header().']},
 
-{id:'validation',cat:'Web et sécurité',lvl:0,title:'Valider un formulaire',
-simple:'Avant d’enregistrer, on vérifie chaque champ et on note les erreurs dans un tableau.',
-analogy:'Le contrôle à l’embarquement : si un papier manque, on te dit lequel.',
-explain:'Chaque fonction <code>validate...Data()</code> renvoie un tableau <code>[\'champ\' =&gt; \'message\']</code>. Si <code>empty($errors)</code> est vrai, on peut enregistrer. Sinon chaque erreur s’affiche sous son champ.',
-lines:[['$errors = validateDestinationData($form);','On récupère la liste des erreurs.'],['if (empty($errors)) {','Aucune erreur ?'],['    create(\'destinations\', $form);','Alors on enregistre.'],['}','']],
+{id:'validation',cat:'Web et sécurité',title:'Valider un formulaire',
+simple:`Avant d’enregistrer, on rassemble les erreurs du formulaire dans un tableau.`,
+explain:`Chaque <code>validate...Data()</code> renvoie <code>['champ' =&gt; 'message']</code>. Tableau vide : on enregistre. Sinon chaque erreur s’affiche sous son champ.`,
 code:R`$errors = validateDestinationData([
     'name' => '', 'country' => 'Maroc', 'description' => 'Capitale'
-]);`,out:"['name' => 'Le nom est obligatoire.']",
-pitfall:'Se fier uniquement à <code>required</code> en HTML. On peut le contourner, donc le serveur doit toujours vérifier.',
-deep:'La validation est faite à trois niveaux : HTML pour le confort, PHP pour des messages clairs, contraintes SQL comme dernier filet de sécurité.',
-task:'Refuse un titre d’excursion de moins de 5 caractères.',
-demo:'valid',fns:['validateEmail','validatePassword','validateExcursionData','isPositiveInteger'],
-quiz:['Que signifie un tableau $errors vide ?',['Le formulaire est valide','Le formulaire n’a pas été envoyé','La base est en panne'],0,'Aucune erreur n’a été trouvée.']},
+]);
+// ['name' => 'Le nom est obligatoire.']
 
-{id:'auth',cat:'Web et sécurité',lvl:1,title:'Authentification et mots de passe',
-simple:'On n’enregistre jamais le mot de passe. On garde une empreinte impossible à relire : le hash.',
-analogy:'On peut transformer une orange en jus, mais pas refaire l’orange à partir du jus.',
-explain:'À l’inscription, <code>password_hash()</code> crée le hash. À la connexion, <code>password_verify()</code> vérifie si le mot de passe saisi correspond. Le message d’erreur reste volontairement vague.',
-lines:[['$user = getUserByEmail($data[\'email\']);','On cherche le compte.'],['if (!$user || !password_verify($data[\'password\'], $user[\'password_hash\'])) {','Compte absent ou mauvais mot de passe ?'],['    setFlash(\'error\', \'E-mail ou mot de passe incorrect.\');','Même message dans les deux cas.'],['    redirect(\'login.php\');',''],['}','']],
-code:R`$hash = password_hash('monSecret123', PASSWORD_DEFAULT);
-var_dump(password_verify('monSecret123', $hash));`,out:'bool(true)',
-pitfall:'Comparer <code>password_hash($saisie) == $hash</code>. Chaque appel produit un hash différent à cause du sel aléatoire.',
-deep:'bcrypt et Argon2 sont volontairement lents pour freiner les attaques par force brute. md5 et sha1 sont trop rapides pour des mots de passe.',
-task:'Limite à 5 le nombre d’essais de connexion dans une session.',
-demo:'hash',fns:['registerUser','getUserByEmail','loginUser'],
-quiz:['Quelle fonction vérifie un mot de passe ?',['password_check()','password_verify()','md5()'],1,'password_verify compare la saisie au hash stocké.']},
-
-{id:'access',cat:'Web et sécurité',lvl:1,title:'Contrôle d’accès et rôles',
-simple:'Certaines pages sont réservées. On vérifie qui est là avant d’afficher quoi que ce soit.',
-analogy:'Un vigile à l’entrée regarde ton badge.',
-explain:'<code>requireLogin()</code> exige une connexion, <code>requireAdmin()</code> exige le rôle admin. On vérifie aussi que la ressource appartient à l’utilisateur, en comparant <code>organizer_id</code> ou <code>user_id</code>.',
-lines:[['requireLogin();','Il faut être connecté.'],['$user = currentUser();',''],['delete(\'excursions\', [','On supprime l’excursion…'],['    \'id\' => $id,','…qui a cet id…'],['    \'organizer_id\' => $user[\'id\'],','…ET qui m’appartient.'],[']);','']],
-code:R`if (!$excursion || $excursion['organizer_id'] != $user['id']) {
-    setFlash('error', 'Vous ne pouvez modifier que vos propres excursions.');
-    redirect('index.php');
+if (empty($errors)) {
+    create('destinations', $form);
 }`,
-pitfall:'Cacher le bouton sans protéger la page. N’importe qui peut taper l’URL à la main.',
-deep:'Oublier le contrôle de propriété s’appelle une faille IDOR. Le filtre dans le <code>WHERE</code> sert de seconde barrière.',
-task:'Crée une page admin qui liste tous les utilisateurs.',
-demo:'access',fns:['requireLogin','requireAdmin','requireGuest'],
-quiz:['Suffit-il de cacher le lien « Destinations » ?',['Oui','Non, il faut requireAdmin() dans la page'],1,'La protection doit être côté serveur.']},
+pitfall:`Se fier au seul <code>required</code> HTML, facile à contourner. Le serveur doit toujours vérifier. Les contraintes SQL servent de dernier filet.`,
+task:`Refuse un titre d’excursion de moins de 5 caractères.`,
+fns:['validateEmail','validatePassword','validateExcursionData','isPositiveInteger']},
 
-{id:'xss',cat:'Web et sécurité',lvl:1,title:'Échapper le HTML (XSS)',
-simple:'Un texte saisi par un utilisateur peut contenir du code. On le neutralise avant de l’afficher.',
-analogy:'On met le texte sous verre : on peut le lire, mais il ne peut rien toucher.',
-explain:'<code>escapeHtml()</code> appelle <code>htmlspecialchars()</code>, qui remplace <code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code> et les guillemets par des entités. Le navigateur les affiche comme du texte.',
-lines:[['$title = \'<b>Atlas</b>\';','Un titre qui contient des balises.'],['echo escapeHtml($title);','Les balises deviennent du simple texte.']],
+{id:'auth',cat:'Web et sécurité',title:'Authentification et mots de passe',
+simple:`On enregistre une empreinte impossible à relire, le hash, jamais le mot de passe.`,
+explain:`<code>password_hash()</code> crée le hash à l’inscription, <code>password_verify()</code> le contrôle à la connexion. L’erreur reste volontairement vague. md5 et sha1 sont trop rapides pour des mots de passe.`,
+code:R`$user = getUserByEmail($data['email']);
+if (!$user || !password_verify($data['password'], $user['password_hash'])) {
+    // Même message dans les deux cas
+    setFlash('error', 'E-mail ou mot de passe incorrect.');
+    redirect('login.php');
+}`,
+pitfall:`Comparer <code>password_hash($saisie) == $hash</code> : le sel aléatoire change le hash à chaque appel.`,
+demo:'hash',fns:['registerUser','getUserByEmail','loginUser'],
+quiz:['Deux appels à password_hash() avec le même mot de passe donnent…',['le même hash','deux hash différents','une erreur au second appel'],1,'Chaque hash contient un sel aléatoire.']},
+
+{id:'access',cat:'Web et sécurité',title:'Contrôle d’accès et rôles',
+simple:`On vérifie qui est là avant d’afficher une page réservée.`,
+explain:`<code>requireLogin()</code> exige une connexion, <code>requireAdmin()</code> le rôle admin, <code>requireGuest()</code> un visiteur. On vérifie aussi la propriété avec <code>organizer_id</code> ou <code>user_id</code>.`,
+code:R`requireLogin();
+$user = currentUser();
+
+delete('excursions', [
+    'id' => $id,
+    'organizer_id' => $user['id'], // seulement si elle m'appartient
+]);`,
+pitfall:`Cacher le bouton sans protéger la page : l’URL peut être tapée à la main.`,
+fns:['requireLogin','requireAdmin','requireGuest']},
+
+{id:'xss',cat:'Web et sécurité',title:'Échapper le HTML (XSS)',
+simple:`Un texte saisi peut contenir du code : on le neutralise avant de l’afficher.`,
+explain:`<code>escapeHtml()</code> appelle <code>htmlspecialchars()</code>, qui remplace <code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code> et les guillemets par des entités affichées comme du texte.`,
 code:R`<h1><?= escapeHtml($excursion['title']) ?></h1>`,
-pitfall:'Échapper à l’enregistrement en base. La bonne pratique est d’échapper au moment de l’affichage.',
-deep:'XSS signifie Cross-Site Scripting. <code>ENT_QUOTES</code> protège aussi les attributs HTML. Une politique CSP ajoute une protection supplémentaire.',
-task:'Cherche dans le projet un affichage sans escapeHtml() et explique pourquoi il est sûr.',
-demo:'xss',fns:['escapeHtml'],
-quiz:['Que devient < avec htmlspecialchars ?',['&lt;','Rien','&amp;'],0,'Le navigateur affiche le caractère sans l’interpréter.']},
+pitfall:`Échapper à l’enregistrement en base. On échappe à l’affichage.`,
+demo:'xss',fns:['escapeHtml']},
 
-{id:'upload',cat:'Web et sécurité',lvl:2,title:'Envoyer une image',
-simple:'Le fichier image est rangé dans un dossier. La base garde seulement son adresse (le chemin).',
-analogy:'À la bibliothèque, le catalogue indique l’étagère du livre. Le livre lui-même reste sur l’étagère.',
-explain:'Le formulaire a <code>enctype="multipart/form-data"</code>. PHP reçoit le fichier dans <code>$_FILES</code>. On vérifie la taille et le vrai type, puis <code>move_uploaded_file()</code> le déplace avec un nom unique.',
-lines:[['$image = $_FILES[\'image\'] ?? [];','On récupère le fichier envoyé.'],['$imageError = validateImage($image);','On vérifie taille et type.'],['$imagePath = saveExcursionImage($image);','On enregistre le fichier et on obtient son chemin.'],['$excursionData[\'image_path\'] = $imagePath;','Seul le chemin part en base.']],
-code:R`// Contenu de $_FILES['image']
-[
-  'name' => 'photo.jpg',
-  'tmp_name' => '/tmp/phpA1b2',
-  'size' => 350000,
-  'error' => 0
-]`,out:"'/public/images/excursions/excursion-65f1c2.jpg'",
-pitfall:'Faire confiance à l’extension du nom de fichier. <code>getimagesize()</code> lit le contenu réel.',
-deep:'Stocker les fichiers hors de la base garde celle-ci légère et laisse le serveur web les servir. Pense à supprimer les anciennes images et à vérifier les droits d’écriture du dossier.',
-task:'Supprime l’ancienne image envoyée quand elle est remplacée.',
-demo:'upload',fns:['hasUploadedFile','validateImage','imageExtension','saveExcursionImage'],
-quiz:['Que contient la colonne image_path ?',['L’image en binaire','Le chemin du fichier','Le nom de l’auteur'],1,'Uniquement le chemin, par exemple /public/images/excursions/lisbon.jpg.']},
+{id:'upload',cat:'Web et sécurité',title:'Envoyer une image',
+simple:`L’image va dans un dossier, la base ne garde que son chemin.`,
+explain:`Le formulaire porte <code>enctype="multipart/form-data"</code>. PHP reçoit le fichier dans <code>$_FILES</code>, vérifie taille et type réel, puis <code>move_uploaded_file()</code> le range sous un nom unique.`,
+code:R`$image = $_FILES['image'] ?? [];
+$imageError = validateImage($image);       // taille et type
+$imagePath = saveExcursionImage($image);   // chemin du fichier
+$excursionData['image_path'] = $imagePath; // seul le chemin va en base`,
+pitfall:`Se fier à l’extension du nom. <code>getimagesize()</code> lit le contenu réel.`,
+task:`Supprime l’ancienne image envoyée quand elle est remplacée.`,
+demo:'upload',fns:['hasUploadedFile','validateImage','imageExtension','saveExcursionImage']},
 
-{id:'exceptions',cat:'Web et sécurité',lvl:2,title:'Gérer les erreurs avec try/catch',
-simple:'<code>try</code> essaie quelque chose de risqué. Si ça échoue, <code>catch</code> prend le relais.',
-analogy:'Le filet sous le trapéziste.',
-explain:'PDO lance une <code>PDOException</code> quand une requête échoue. Le bloc <code>catch</code> permet d’annuler la transaction et d’afficher un message compréhensible.',
-lines:[['try {','On essaie…'],['    create(\'destinations\', $form);','…d’insérer.'],['} catch (Exception $error) {','Si une erreur survient…'],['    setFlash(\'error\', \'Enregistrement impossible.\');','…on prévient poliment.'],['}','']],
-code:R`try {
-    throw new Exception('Oups');
-    echo 'jamais affiché';
-} catch (Exception $error) {
-    echo $error->getMessage();
-}`,out:'Oups',
-pitfall:'Afficher le message SQL brut à l’utilisateur : il révèle la structure de la base.',
-deep:'<code>PDOException</code> hérite de <code>RuntimeException</code>, qui hérite d’<code>Exception</code>. En production, on écrit le détail dans un journal avec <code>error_log()</code>.',
-task:'Enregistre les erreurs de saveExcursion() dans un fichier de log.',
-demo:'trycatch',fns:['saveExcursion','createReservation'],
-quiz:['Quand le bloc catch s’exécute-t-il ?',['Toujours','Quand une exception est lancée dans try','Avant try'],1,'Il ne s’exécute qu’en cas d’exception.']},
+{id:'exceptions',cat:'Web et sécurité',title:'Gérer les erreurs avec try/catch',
+simple:`Si une erreur survient dans <code>try</code>, <code>catch</code> prend le relais.`,
+explain:`PDO lance une <code>PDOException</code> quand une requête échoue. Dans <code>catch</code>, on annule la transaction ou on affiche un message clair. <code>throw</code> lance soi-même une exception.`,
+pitfall:`Afficher le message SQL brut révèle la structure de la base. Le détail va dans un journal avec <code>error_log()</code>.`,
+demo:'trycatch',fns:['saveExcursion','createReservation']},
 
 /* ---------------- BDD ---------------- */
-{id:'pdo',cat:'Base de données',lvl:1,title:'PDO et requêtes préparées',
-simple:'PDO est le traducteur entre PHP et la base. Une requête préparée sépare l’ordre SQL des valeurs.',
-analogy:'Un formulaire à trous : le texte est imprimé, et ce qu’on écrit dans les cases ne peut pas changer le texte.',
-explain:'<code>prepare()</code> envoie la requête avec des <code>?</code>. <code>execute()</code> fournit les valeurs. <code>fetch()</code> lit une ligne, <code>fetchAll()</code> les lit toutes. Cela bloque les injections SQL.',
-lines:[['$pdo = getDbConnection();','On récupère la connexion.'],['$statement = $pdo->prepare(\'SELECT * FROM users WHERE id = ?\');','Le ? réserve une place.'],['$statement->execute([2]);','La valeur 2 remplit cette place.'],['$user = $statement->fetch();','On lit la ligne trouvée.']],
-code:R`$rows = queryAll('SELECT * FROM excursions WHERE price < ?', [100]);`,
-pitfall:'Coller une saisie dans le SQL : <code>"... WHERE email = \'$email\'"</code>.',
-deep:'Les <code>?</code> ne remplacent que des valeurs, jamais un nom de table ou de colonne. D’où la liste blanche de <code>tableIsAllowed()</code>.',
-task:'Écris une requête préparée qui compte les excursions d’un organisateur.',
-demo:'sql',fns:['getDbConnection','queryAll','queryOne','tableIsAllowed'],
-quiz:['À quoi sert le ? dans une requête préparée ?',['À poser une question','À réserver la place d’une valeur','À commenter'],1,'La valeur est transmise séparément.']},
+{id:'pdo',cat:'Base de données',title:'PDO et requêtes préparées',
+simple:`PDO relie PHP à la base. Une requête préparée sépare le SQL des valeurs et bloque les injections.`,
+explain:`<code>prepare()</code> envoie la requête avec des <code>?</code>, <code>execute()</code> fournit les valeurs, <code>fetch()</code> lit une ligne et <code>fetchAll()</code> toutes. Un <code>?</code> ne remplace jamais un nom de table, d’où la liste blanche de <code>tableIsAllowed()</code>.`,
+code:R`$pdo = getDbConnection();
+$statement = $pdo->prepare('SELECT * FROM users WHERE id = ?');
+$statement->execute([2]); // 2 remplace le ?
+$user = $statement->fetch();
 
-{id:'crud',cat:'Base de données',lvl:0,title:'Le CRUD',
-simple:'CRUD désigne les quatre actions de base : Créer, Lire, Modifier, Supprimer.',
-analogy:'Un carnet d’adresses : ajouter un contact, le consulter, corriger son numéro, l’effacer.',
-explain:'Les fonctions de <code>crud.php</code> construisent le SQL à partir d’un nom de table et de tableaux. <code>implode()</code> assemble les morceaux.',
-lines:[['create(\'destinations\', $data);','C : INSERT'],['findById(\'destinations\', 13);','R : SELECT'],['update(\'destinations\', [\'name\' => \'Salé\'], [\'id\' => 13]);','U : UPDATE'],['delete(\'destinations\', [\'id\' => 13]);','D : DELETE']],
+// Même chose avec l'outil du projet
+$user = queryOne('SELECT * FROM users WHERE id = ?', [2]);`,
+pitfall:`Coller une saisie dans le SQL : <code>"... WHERE email = '$email'"</code>.`,
+task:`Écris une requête préparée qui compte les excursions d’un organisateur.`,
+demo:'sql',fns:['getDbConnection','queryAll','queryOne','tableIsAllowed'],
+quiz:['Laquelle de ces requêtes est protégée contre l’injection SQL ?',["queryAll(\"SELECT * FROM users WHERE email = '$e'\")","queryAll('SELECT * FROM users WHERE email = ?', [$e])","queryAll('SELECT * FROM users WHERE email = ' . $e)"],1,'La valeur est transmise à part et ne peut pas modifier le SQL.']},
+
+{id:'crud',cat:'Base de données',title:'Le CRUD',
+simple:`Les quatre actions de base : Créer, Lire, Modifier, Supprimer.`,
+explain:`Les fonctions de <code>crud.php</code> construisent le SQL à partir d’une table et de tableaux, en assemblant les morceaux avec <code>implode()</code>. Elles ne gèrent qu’une table : les jointures sont dans <code>queries.php</code>.`,
 code:R`$parts = ['id = ?', 'user_id = ?'];
 echo 'DELETE FROM reservations WHERE ' . implode(' AND ', $parts);`,out:'DELETE FROM reservations WHERE id = ? AND user_id = ?',
-pitfall:'Un UPDATE ou un DELETE sans WHERE touche toute la table. Nos fonctions refusent les conditions vides.',
-deep:'<code>RETURNING *</code> est propre à PostgreSQL et renvoie la ligne insérée. Le CRUD générique ne gère qu’une table : les jointures vont dans <code>queries.php</code>.',
-task:'Ajoute un paramètre <code>$orderBy</code> sécurisé à select().',
-demo:'crud',fns:['create','select','findById','update','delete'],
-quiz:['Quelle commande SQL correspond au U de CRUD ?',['USE','UPDATE','UNION'],1,'UPDATE modifie des lignes existantes.']},
+pitfall:`Un UPDATE ou DELETE sans WHERE touche toute la table. Nos fonctions refusent les conditions vides.`,
+demo:'crud',fns:['create','select','findById','update','delete']},
 
-{id:'relations',cat:'Base de données',lvl:1,title:'Clés et relations',
-simple:'Chaque ligne a un numéro unique (clé primaire). Une clé étrangère pointe vers une ligne d’une autre table.',
-analogy:'Sur un billet, le numéro de vol renvoie à la fiche du vol.',
-explain:'Un utilisateur organise plusieurs excursions (1-N). Une excursion a plusieurs destinations et inversement (N-N) : il faut une table de liaison, <code>excursion_destinations</code>.',
-lines:[['CREATE TABLE excursion_destinations (','La table de liaison.'],['  excursion_id INTEGER REFERENCES excursions(id) ON DELETE CASCADE,','Si l’excursion disparaît, ses liens aussi.'],['  destination_id INTEGER REFERENCES destinations(id) ON DELETE RESTRICT,','Impossible de supprimer une destination utilisée.'],['  PRIMARY KEY (excursion_id, destination_id)','Le même couple ne peut exister qu’une fois.'],[');','']],
-code:R`organizer_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE`,
-pitfall:'Stocker <code>"1,6"</code> dans une seule colonne. Impossible ensuite de filtrer ou de garantir que les ids existent.',
-deep:'<code>ON DELETE CASCADE</code> propage la suppression, <code>RESTRICT</code> la bloque. Les index sur les clés étrangères accélèrent les jointures.',
-task:'Dessine la table nécessaire pour que les membres mettent des excursions en favori.',
+{id:'relations',cat:'Base de données',title:'Clés et relations',
+simple:`La clé primaire identifie une ligne, la clé étrangère pointe vers une ligne d’une autre table.`,
+explain:`Un utilisateur organise plusieurs excursions (1-N). Excursions et destinations sont en N-N, d’où la table de liaison <code>excursion_destinations</code>.`,
+code:R`-- 1-N, dans la table excursions
+organizer_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE
+
+-- N-N
+CREATE TABLE excursion_destinations (
+  -- CASCADE : les liens disparaissent avec l'excursion
+  excursion_id INTEGER REFERENCES excursions(id) ON DELETE CASCADE,
+  -- RESTRICT : impossible de supprimer une destination utilisée
+  destination_id INTEGER REFERENCES destinations(id) ON DELETE RESTRICT,
+  -- chaque couple est unique
+  PRIMARY KEY (excursion_id, destination_id)
+);`,
+pitfall:`Stocker <code>"1,6"</code> dans une colonne : on ne peut ni filtrer proprement ni garantir que les ids existent.`,
+task:`Dessine la table nécessaire pour que les membres mettent des excursions en favori.`,
 demo:'relations',fns:['saveExcursionDestinations','getExcursionDestinationIds','destinationIsLinked'],
-quiz:['Comment relier excursions et destinations en N-N ?',['Avec une table de liaison','Avec une colonne texte','Avec deux bases'],0,'Chaque ligne de liaison associe une excursion à une destination.']},
+quiz:['Comment modéliser la relation N-N entre excursions et destinations ?',['Une colonne destination_id dans excursions','Une colonne excursion_id dans destinations','Une table de liaison'],2,'Chaque ligne de liaison associe une excursion à une destination.']},
 
-{id:'joins',cat:'Base de données',lvl:1,title:'Les jointures',
-simple:'Une jointure assemble les colonnes de deux tables liées.',
-analogy:'Tu rapproches la liste des élèves et la liste des classes grâce au numéro de classe.',
-explain:'<code>JOIN ... ON</code> garde les lignes qui correspondent des deux côtés. <code>LEFT JOIN</code> garde toutes les lignes de gauche, même sans correspondance. Les alias (<code>e</code>, <code>u</code>) raccourcissent l’écriture.',
-lines:[['SELECT e.title, u.display_name','On veut une colonne de chaque table.'],['FROM excursions e','Table de départ, surnommée e.'],['JOIN users u ON u.id = e.organizer_id','On accroche l’utilisateur organisateur.']],
-code:R`SELECT d.name, ed.excursion_id
-FROM destinations d
-LEFT JOIN excursion_destinations ed ON ed.destination_id = d.id;`,
-pitfall:'Joindre deux relations 1-N en même temps multiplie les lignes et fausse les totaux.',
-deep:'Pour éviter ce doublon, <code>excursionBaseQuery()</code> utilise deux sous-requêtes corrélées. Un <code>WHERE</code> sur la table de droite transforme un LEFT JOIN en jointure interne.',
-task:'Liste chaque réservation avec le nom du membre et le titre de l’excursion.',
+{id:'joins',cat:'Base de données',title:'Les jointures',
+simple:`Une jointure assemble les colonnes de tables liées.`,
+explain:`<code>JOIN ... ON</code> garde les lignes qui correspondent des deux côtés. <code>LEFT JOIN</code> garde toutes celles de gauche. Les alias (<code>e</code>, <code>u</code>) raccourcissent l’écriture.`,
+code:R`SELECT e.title, u.display_name
+FROM excursions e
+JOIN users u ON u.id = e.organizer_id; -- l'organisateur`,
+pitfall:`Joindre deux relations 1-N à la fois multiplie les lignes et fausse les totaux. <code>excursionBaseQuery()</code> l’évite avec deux sous-requêtes.`,
+task:`Liste chaque réservation avec le nom du membre et le titre de l’excursion.`,
 demo:'join',fns:['getMemberReservations','excursionBaseQuery'],
-quiz:['Quelle jointure garde les destinations sans excursion ?',['INNER JOIN','LEFT JOIN'],1,'LEFT JOIN conserve toutes les lignes de la table de gauche.']},
+quiz:['FROM destinations d … JOIN excursion_destinations : laquelle garde les destinations sans excursion ?',['INNER','LEFT'],1,'LEFT JOIN conserve toutes les lignes de gauche.']},
 
-{id:'aggregates',cat:'Base de données',lvl:2,title:'Agrégats et GROUP BY',
-simple:'Un agrégat résume plusieurs lignes en un chiffre : compter, additionner, faire une moyenne.',
-analogy:'Trier des billes par couleur puis compter chaque tas.',
-explain:'<code>GROUP BY</code> forme les groupes. <code>COUNT</code>, <code>SUM</code>, <code>AVG</code> calculent. <code>WHERE</code> filtre avant le regroupement, <code>HAVING</code> filtre après.',
-lines:[['SELECT d.name, COUNT(ed.excursion_id) AS nb','Pour chaque destination, on compte.'],['FROM destinations d',''],['JOIN excursion_destinations ed ON ed.destination_id = d.id',''],['GROUP BY d.id, d.name','Un groupe par destination.'],['HAVING COUNT(ed.excursion_id) >= 3','On garde les groupes d’au moins 3.']],
-code:R`SELECT COALESCE(SUM(participants), 0)
+{id:'aggregates',cat:'Base de données',title:'Agrégats et GROUP BY',
+simple:`Un agrégat résume plusieurs lignes en un chiffre.`,
+explain:`<code>GROUP BY</code> forme les groupes, <code>COUNT</code>, <code>SUM</code> et <code>AVG</code> calculent. <code>WHERE</code> filtre avant le regroupement, <code>HAVING</code> après. <code>COUNT(colonne)</code> ignore les NULL, contrairement à <code>COUNT(*)</code>.`,
+code:R`SELECT COALESCE(SUM(participants), 0) -- 0 si aucune ligne
 FROM reservations
 WHERE excursion_id = 12 AND status = 'confirmee';`,out:'0',
-pitfall:'Écrire <code>WHERE COUNT(*) > 2</code>. Il faut <code>HAVING</code>.',
-deep:'Ordre logique : FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY. <code>COUNT(colonne)</code> ignore les NULL, contrairement à <code>COUNT(*)</code>.',
-task:'Calcule le chiffre d’affaires de chaque excursion.',
+pitfall:`<code>WHERE COUNT(*) > 2</code> est refusé : il faut <code>HAVING</code>.`,
+task:`Calcule le chiffre d’affaires de chaque excursion.`,
 demo:'agg',fns:['statsDestinationsCount','statsByCountry','statsPopularDestinations'],
-quiz:['Quel mot-clé filtre après GROUP BY ?',['WHERE','HAVING','ORDER BY'],1,'HAVING s’applique aux groupes.']},
+quiz:['Quel mot-clé filtre les groupes après GROUP BY ?',['WHERE','HAVING','ORDER BY'],1,'HAVING s’applique aux groupes.']},
 
-{id:'transactions',cat:'Base de données',lvl:2,title:'Transactions et verrous',
-simple:'Une transaction regroupe plusieurs opérations : tout réussit, ou tout est annulé.',
-analogy:'Un virement : on débite un compte et on crédite l’autre. Jamais l’un sans l’autre.',
-explain:'<code>beginTransaction()</code> ouvre, <code>commit()</code> valide, <code>rollBack()</code> annule. <code>SELECT ... FOR UPDATE</code> verrouille une ligne pour que deux réservations simultanées passent l’une après l’autre.',
-lines:[['$pdo->beginTransaction();','On commence le groupe.'],['try {',''],['    $id = create(\'excursions\', $data);','Opération 1.'],['    saveExcursionDestinations($id, $ids);','Opération 2.'],['    $pdo->commit();','Tout a marché : on valide.'],['} catch (Exception $error) {',''],['    $pdo->rollBack();','Un échec : on annule tout.'],['}','']],
-code:R`SELECT * FROM excursions WHERE id = 3 FOR UPDATE;`,
-pitfall:'Ouvrir la transaction sur une connexion et exécuter les requêtes sur une autre.',
-deep:'Les propriétés ACID : Atomicité, Cohérence, Isolation, Durabilité. Sans verrou, deux requêtes peuvent lire « 1 place restante » en même temps (race condition).',
-task:'Explique ce qui se passerait sans FOR UPDATE dans createReservation().',
-demo:'tx',fns:['saveExcursion','createReservation'],
-quiz:['Quelle méthode annule une transaction ?',['commit()','rollBack()','execute()'],1,'rollBack() revient à l’état d’avant.']},
+{id:'transactions',cat:'Base de données',title:'Transactions et verrous',
+simple:`Dans une transaction, tout réussit ou tout est annulé.`,
+explain:`<code>beginTransaction()</code> ouvre, <code>commit()</code> valide, <code>rollBack()</code> annule. <code>SELECT ... FOR UPDATE</code> verrouille une ligne pour que deux réservations simultanées passent l’une après l’autre.`,
+code:R`$pdo->beginTransaction();
+try {
+    $id = create('excursions', $data);
+    saveExcursionDestinations($id, $ids);
+    $pdo->commit();   // tout a marché
+} catch (Exception $error) {
+    $pdo->rollBack(); // on annule tout
+}`,
+pitfall:`Ouvrir la transaction sur une connexion et exécuter les requêtes sur une autre.`,
+demo:'race',fns:['saveExcursion','createReservation'],
+quiz:['Sans FOR UPDATE, deux membres lisent « 1 place libre » en même temps. Que risque-t-on ?',['Les deux réservations sont acceptées','Les deux sont refusées','La seconde attend automatiquement'],0,'C’est une race condition : le verrou oblige la seconde à attendre.']},
 
-{id:'triggers',cat:'Base de données',lvl:3,title:'Contraintes et triggers',
-simple:'La base a ses propres règles. Elle refuse les données interdites, même si PHP les laisse passer.',
-analogy:'Le portique de sécurité après le contrôle des billets.',
-explain:'<code>NOT NULL</code>, <code>CHECK</code> et <code>UNIQUE</code> contrôlent des valeurs simples. Un trigger exécute une fonction automatiquement avant ou après une écriture, pour les règles plus complexes.',
-lines:[['capacity INTEGER NOT NULL CHECK (capacity > 0)','La capacité doit être positive.'],['CREATE TRIGGER excursion_future_date','Nom du déclencheur.'],['BEFORE INSERT OR UPDATE OF starts_at ON excursions','Quand ? Avant d’écrire une date.'],['FOR EACH ROW EXECUTE FUNCTION check_excursion_date();','Quoi ? Lancer cette fonction.']],
-code:R`CREATE UNIQUE INDEX reservations_active_unique
+{id:'triggers',cat:'Base de données',title:'Contraintes et triggers',
+simple:`La base applique ses propres règles, même si PHP laisse passer une erreur.`,
+explain:`<code>NOT NULL</code>, <code>CHECK</code> et <code>UNIQUE</code> couvrent les cas simples. Un trigger lance automatiquement une fonction avant ou après une écriture ; <code>NEW</code> y désigne la nouvelle ligne.`,
+code:R`capacity INTEGER NOT NULL CHECK (capacity > 0)
+
+CREATE TRIGGER excursion_future_date
+BEFORE INSERT OR UPDATE OF starts_at ON excursions    -- quand
+FOR EACH ROW EXECUTE FUNCTION check_excursion_date(); -- quoi`,
+code2:R`-- Unicité limitée aux réservations actives
+CREATE UNIQUE INDEX reservations_active_unique
     ON reservations (user_id, excursion_id)
     WHERE status IN ('en_attente', 'confirmee');`,
-pitfall:'Insérer une excursion et ses destinations hors transaction : le trigger différé refuse l’excursion.',
-deep:'<code>DEFERRABLE INITIALLY DEFERRED</code> repousse le contrôle au COMMIT. L’index unique partiel n’interdit les doublons que pour les réservations actives.',
-task:'Écris un trigger qui empêche de réduire la capacité sous le nombre d’inscrits.',
-demo:'trigger',fns:['checkReservation','emailExists'],
-quiz:['Que représente NEW dans un trigger ?',['La nouvelle ligne','Une nouvelle table','Un nouvel utilisateur'],0,'NEW est la ligne en cours d’écriture.']}
+pitfall:`Insérer une excursion et ses destinations hors transaction : le trigger différé refuse l’excursion. Ce contrôle a lieu au COMMIT.`,
+task:`Écris un trigger qui empêche de réduire la capacité sous le nombre d’inscrits.`,
+demo:'trigger',fns:['checkReservation','emailExists']}
 ];
 
-/* F(nom, fichier, niveau, description, params, retour, exemple, résultat, options) */
+/* F(nom, fichier, description, params à préciser, retour, exemple, résultat, options) */
 const FUNCS = [];
-function F(name,file,lvl,desc,params,ret,ex,out,o={}){FUNCS.push(Object.assign({name,file,lvl,desc,params,ret,ex,out},o));}
+function F(name,file,desc,params,ret,ex,out,o={}){FUNCS.push(Object.assign({name,file,desc,params,ret,ex,out},o));}
 const H='includes/helpers.php',V='includes/validation.php',C='database/crud.php',A='database/auth.php',Q='database/queries.php';
 
-F('escapeHtml',H,0,'Rend un texte inoffensif avant de l’afficher dans une page HTML.',[['$text','Le texte à protéger.']], 'Le texte avec les caractères spéciaux remplacés.',R`echo escapeHtml('<b>Salut</b>');`,'&lt;b&gt;Salut&lt;/b&gt;',{demo:'xss',tip:'Utilise-la à chaque fois que tu affiches une donnée venue de la base ou d’un formulaire.'});
-F('redirect',H,0,'Envoie le visiteur vers une autre adresse et arrête le script en cours.',[['$url','L’adresse de destination.']],'Rien : le script s’arrête.',R`redirect('index.php');
-echo 'Cette ligne ne s’exécute jamais';`,'Le navigateur ouvre index.php',{play:[['url','Adresse','index.php']],run:v=>'HTTP 302 Found\nLocation: '+v.url+'\n(le script PHP s’arrête ici)'});
-F('isValidId',H,0,'Vérifie qu’une valeur reçue ressemble à un identifiant : uniquement des chiffres, 9 au maximum.',[['$id','La valeur lue dans $_GET ou $_POST.']],'true ou false.',R`var_dump(isValidId('12'));
-var_dump(isValidId('abc'));`,'bool(true)\nbool(false)',{play:[['id','Identifiant','12']],run:v=>B(isId(v.id))});
-F('setFlash',H,1,'Mémorise un message qui sera affiché sur la prochaine page.',[['$type',"'success' ou 'error'."],['$message','Le texte du message.']],'Rien.',R`setFlash('success', 'Excursion créée.');`,"$_SESSION['flash']['success'] = 'Excursion créée.'",{demo:'flash'});
-F('getFlash',H,1,'Récupère un message flash et l’efface aussitôt.',[['$type',"'success' ou 'error'."]],'Le message, ou null.',R`$message = getFlash('success'); // 'Excursion créée.'
-$again = getFlash('success');   // null`,'null',{demo:'flash'});
-F('saveFormValues',H,1,'Garde en session ce que l’utilisateur a tapé, pour le réafficher après une redirection. Les mots de passe sont retirés.',[['$values','Tableau des champs saisis.']],'Rien.',R`saveFormValues(['email' => 'a@b.ma', 'password' => 'secret']);`,"$_SESSION['form_values'] = ['email' => 'a@b.ma']",{play:[['email','E-mail','a@b.ma'],['password','Mot de passe','secret']],run:v=>"Gardé en session :\n"+P({email:v.email})});
-F('formValue',H,1,'Relit la valeur d’un champ gardée par saveFormValues().',[['$field','Le nom du champ.'],['$default','Valeur utilisée si rien n’est gardé (\'\' par défaut).']],'La valeur gardée ou $default.',R`// Rien n'a été gardé
-echo formValue('participants', '1');`,'1',{play:[['saved','Valeur gardée (vide = aucune)',''],['def','Valeur par défaut','1']],run:v=>P(v.saved!==''?v.saved:v.def)});
-F('clearFormValues',H,1,'Efface les valeurs de formulaire gardées en session.',[],'Rien.',R`clearFormValues();`,"$_SESSION['form_values'] n’existe plus",{tip:'Appelée automatiquement par footer.php.'});
-F('saveFormErrors',H,1,'Garde en session les erreurs d’un formulaire pour la page suivante.',[['$errors','Tableau [champ => message].']],'Rien.',R`saveFormErrors(['email' => 'Adresse e-mail invalide.']);`,"$_SESSION['form_errors'] contient l’erreur");
-F('getFormErrors',H,1,'Récupère les erreurs gardées en session et les efface.',[],'Le tableau des erreurs, ou un tableau vide.',R`$errors = getFormErrors();`,'[]');
-F('currentUser',H,0,'Donne les informations de la personne connectée.',[],'Un tableau (id, display_name, email, role), ou null pour un visiteur.',R`$user = currentUser();
-echo $user['display_name'];`,'Salma Amrani',{play:[['who','Qui visite ?',['Salma (membre)','Nora (admin)','Visiteur']]],run:v=>v.who==='Visiteur'?'NULL':P(v.who[0]==='S'?{id:2,display_name:'Salma Amrani',email:'salma@tripmate.test',role:'member'}:{id:1,display_name:'Nora El Fassi',email:'nora@tripmate.test',role:'admin'})});
-F('loginUser',H,1,'Connecte un utilisateur : change l’identifiant de session et mémorise l’essentiel de son compte.',[['$user','La ligne complète lue dans la table users.']],'Rien.',R`loginUser($user);`,"$_SESSION['user'] contient id, display_name, email, role",{demo:'session'});
-F('requireLogin',H,0,'Protège une page : un visiteur non connecté est renvoyé vers la connexion.',[],'Rien.',R`requireLogin();
-// Ici, on est sûr que quelqu'un est connecté.`,'Visiteur → /auth/login.php',{demo:'access'});
-F('requireAdmin',H,1,'Protège une page réservée aux administrateurs.',[],'Rien.',R`requireAdmin();`,'Membre → /public/index.php avec un message d’erreur',{demo:'access'});
-F('requireGuest',H,1,'Renvoie à l’accueil une personne déjà connectée qui ouvre la page de connexion.',[],'Rien.',R`requireGuest();`,'Connecté → /public/index.php',{demo:'access'});
-F('difficultyLabel',H,0,'Transforme le code d’une difficulté en libellé lisible.',[['$difficulty',"'facile', 'intermediaire' ou 'difficile'."]],'Le libellé.',R`echo difficultyLabel('intermediaire');`,'Intermédiaire',{play:[['d','Valeur en base',['facile','intermediaire','difficile']]],run:v=>P({facile:'Facile',intermediaire:'Intermédiaire',difficile:'Difficile'}[v.d])});
-F('statusLabel',H,0,'Transforme le statut d’une réservation en libellé lisible.',[['$status',"'en_attente', 'confirmee' ou 'annulee'."]],'Le libellé.',R`echo statusLabel('confirmee');`,'Confirmée',{play:[['s','Valeur en base',['en_attente','confirmee','annulee']]],run:v=>P({en_attente:'En attente',confirmee:'Confirmée',annulee:'Annulée'}[v.s])});
-F('formatPrice',H,0,'Met un prix en forme pour l’affichage.',[['$price','Le montant.']],"'Gratuit' ou le prix suivi de MAD.",R`echo formatPrice(1250.5);`,'1 250,50 MAD',{demo:'price'});
-F('formatDateTime',H,0,'Affiche une date au format jour/mois/année heure:minute.',[['$date','Une date, par exemple celle de la base.']],'La date mise en forme.',R`echo formatDateTime('2027-01-02 07:30:00');`,'02/01/2027 07:30',{play:[['d','Date','2027-01-02 07:30:00']],run:v=>{const t=Date.parse(v.d.replace(' ','T'));return isNaN(t)?'Date non reconnue':P(fmtDate(new Date(t)))}});
-F('hasUploadedFile',H,2,'Indique si l’utilisateur a choisi un fichier dans le formulaire.',[['$file','Un élément de $_FILES.']],'true ou false.',R`$hasNewImage = hasUploadedFile($_FILES['image'] ?? []);`,'bool(true)',{play:[['e','Code $_FILES[\'image\'][\'error\']',['0 (OK)','4 (aucun fichier)','1 (trop gros)']]],run:v=>B(v.e[0]!=='4')});
-F('imageExtension',H,2,'Détermine l’extension d’une image d’après son contenu réel.',[['$filePath','Le chemin du fichier sur le disque.']],"'jpg', 'png', 'webp', ou '' si le fichier est refusé.",R`echo imageExtension('/tmp/phpA1b2');`,'jpg',{play:[['m','Type détecté',['image/jpeg','image/png','image/webp','application/pdf']]],run:v=>P({'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[v.m]||'')});
-F('saveExcursionImage',H,2,'Déplace l’image envoyée dans public/images/excursions avec un nom unique.',[['$file','Un élément de $_FILES.']],"Le chemin web de l’image, ou '' en cas d’échec.",R`$path = saveExcursionImage($_FILES['image']);`,"'/public/images/excursions/excursion-6772a1b3c4d5e6.12345678.jpg'",{demo:'upload'});
+F('escapeHtml',H,'Neutralise les caractères HTML d’un texte avant affichage.',[],'Le texte échappé.',R`echo escapeHtml('<b>Salut</b>');`,'&lt;b&gt;Salut&lt;/b&gt;');
+F('redirect',H,'Redirige vers une autre adresse et arrête le script.',[],'Rien : le script s’arrête.',R`redirect('index.php');
+echo 'Cette ligne ne s’exécute jamais';`,'Le navigateur ouvre index.php');
+F('isValidId',H,'Vrai si le texte ne contient que des chiffres (9 maximum).',[],'true ou false.',R`var_dump(isValidId('12'));
+var_dump(isValidId('abc'));`,'bool(true)\nbool(false)');
+F('setFlash',H,'Mémorise un message pour la prochaine page.',[['$type',"'success' ou 'error'."]],'Rien.',R`setFlash('success', 'Excursion créée.');`,"$_SESSION['flash']['success'] = 'Excursion créée.'");
+F('getFlash',H,'Lit un message flash et l’efface.',[['$type',"'success' ou 'error'."]],'Le message, ou null.',R`$message = getFlash('success'); // 'Excursion créée.'
+$again = getFlash('success');   // null`,'');
+F('saveFormValues',H,'Garde en session la saisie d’un formulaire, sans les mots de passe.',[],'Rien.',R`saveFormValues(['email' => 'a@b.ma', 'password' => 'secret']);`,"$_SESSION['form_values'] = ['email' => 'a@b.ma']");
+F('formValue',H,'Relit un champ gardé par saveFormValues().',[],'La valeur gardée, ou $default.',R`// Rien n'a été gardé
+echo formValue('participants', '1');`,'1');
+F('clearFormValues',H,'Efface la saisie gardée en session. Appelée par footer.php.',[],'Rien.',R`clearFormValues();`,"$_SESSION['form_values'] n’existe plus");
+F('saveFormErrors',H,'Garde en session les erreurs pour la page suivante.',[['$errors','Tableau [champ => message].']],'Rien.',R`saveFormErrors(['email' => 'Adresse e-mail invalide.']);`,"$_SESSION['form_errors'] contient l’erreur");
+F('getFormErrors',H,'Lit les erreurs gardées en session et les efface.',[],'Le tableau des erreurs, ou [].',R`$errors = getFormErrors();`,'[]');
+F('currentUser',H,'Renvoie l’utilisateur connecté.',[],'[id, display_name, email, role], ou null pour un visiteur.',R`$user = currentUser();
+echo $user['display_name'];`,'Salma Amrani');
+F('loginUser',H,'Renouvelle l’id de session et y mémorise l’utilisateur.',[['$user','Ligne de la table users.']],'Rien.',R`loginUser($user);`,"$_SESSION['user'] contient id, display_name, email, role");
+F('requireLogin',H,'Renvoie les visiteurs non connectés vers la connexion.',[],'Rien.',R`requireLogin();
+// Ici, on est sûr que quelqu'un est connecté.`,'Visiteur → /auth/login.php');
+F('requireAdmin',H,'Réserve la page aux administrateurs.',[],'Rien.',R`requireAdmin();`,'Membre → /public/index.php avec un message d’erreur');
+F('requireGuest',H,'Renvoie à l’accueil un utilisateur déjà connecté.',[],'Rien.',R`requireGuest();`,'Connecté → /public/index.php');
+F('difficultyLabel',H,'Libellé lisible d’une difficulté.',[['$difficulty',"'facile', 'intermediaire' ou 'difficile'."]],'Le libellé.',R`echo difficultyLabel('intermediaire');`,'Intermédiaire');
+F('statusLabel',H,'Libellé lisible d’un statut de réservation.',[['$status',"'en_attente', 'confirmee' ou 'annulee'."]],'Le libellé.',R`echo statusLabel('confirmee');`,'Confirmée');
+F('formatPrice',H,'Met un prix en forme.',[],"'Gratuit' ou le prix suivi de MAD.",R`echo formatPrice(1250.5); // 1 250,50 MAD
+echo formatPrice(0);      // Gratuit`,'');
+F('formatDateTime',H,'Met une date en forme.',[],'La date mise en forme.',R`echo formatDateTime('2027-01-02 07:30:00');`,'02/01/2027 07:30');
+F('hasUploadedFile',H,'Vrai si l’utilisateur a choisi un fichier (même refusé ensuite).',[['$file','Un élément de $_FILES.']],'true ou false.',R`$hasNewImage = hasUploadedFile($_FILES['image'] ?? []);`,'bool(true)');
+F('imageExtension',H,'Déduit l’extension du contenu réel de l’image.',[],"'jpg', 'png', 'webp', ou '' si le fichier est refusé.",R`echo imageExtension('/tmp/phpA1b2');`,'jpg');
+F('saveExcursionImage',H,'Déplace l’image envoyée dans public/images/excursions avec un nom unique.',[['$file','Un élément de $_FILES.']],"Le chemin web de l’image, ou '' en cas d’échec.",R`$path = saveExcursionImage($_FILES['image']);`,"'/public/images/excursions/excursion-6772a1b3c4d5e6.12345678.jpg'");
 
-F('validateEmail',V,0,'Vérifie le format d’une adresse e-mail.',[['$email','L’adresse saisie.']],"'' si elle est valide, sinon un message.",R`echo validateEmail('salma@');`,'Adresse e-mail invalide.',{play:[['e','E-mail','salma@']],run:v=>P(vEmail(v.e))});
-F('validatePassword',V,0,'Vérifie qu’un mot de passe fait au moins 8 caractères.',[['$password','Le mot de passe saisi.']],"'' s’il est valide, sinon un message.",R`echo validatePassword('abc');`,'Le mot de passe doit contenir au moins 8 caractères.',{play:[['p','Mot de passe','abc']],run:v=>P(vPass(v.p))});
-F('isPositiveInteger',V,0,'Vérifie qu’une valeur est un nombre entier plus grand que 0.',[['$value','La valeur à tester.']],'true ou false.',R`var_dump(isPositiveInteger('5'));
-var_dump(isPositiveInteger('-2'));`,'bool(true)\nbool(false)',{play:[['n','Valeur','5']],run:v=>B(isPos(v.n))});
-F('validateLoginData',V,1,'Contrôle le formulaire de connexion.',[['$data','Tableau avec email et password.']],'Le tableau des erreurs.',R`$errors = validateLoginData(['email' => 'a@b.ma', 'password' => '']);`,"['password' => 'Le mot de passe est obligatoire.']",{play:[['email','E-mail','a@b.ma'],['password','Mot de passe','']],run:v=>P(vLogin(v))});
-F('validateRegisterData',V,1,'Contrôle le formulaire d’inscription.',[['$data','Tableau avec display_name, email, password, confirmation.']],'Le tableau des erreurs.',R`$errors = validateRegisterData($data);`,"['confirmation' => 'Les mots de passe ne correspondent pas.']",{play:[['display_name','Nom','Salma'],['email','E-mail','a@b.ma'],['password','Mot de passe','12345678'],['confirmation','Confirmation','1234']],run:v=>P(vRegister(v))});
-F('validateProfileData',V,1,'Contrôle le formulaire de profil. Le mot de passe y est facultatif.',[['$data','Tableau avec display_name, email, password, confirmation.']],'Le tableau des erreurs.',R`$errors = validateProfileData($form);`,'[]',{play:[['display_name','Nom','Salma'],['email','E-mail','a@b.ma'],['password','Nouveau mot de passe',''],['confirmation','Confirmation','']],run:v=>P(vProfile(v))});
-F('validateDestinationData',V,0,'Vérifie que les trois champs d’une destination sont remplis.',[['$data','Tableau avec name, country, description.']],'Le tableau des erreurs.',R`$errors = validateDestinationData($form);`,"['name' => 'Le nom est obligatoire.']",{play:[['name','Nom',''],['country','Pays','Maroc'],['description','Description','Capitale']],run:v=>P(vDest(v))});
-F('validateExcursionData',V,1,'Contrôle tous les champs d’une excursion.',[['$data','Les champs du formulaire.'],['$checkFutureDate','true pour exiger une date future.']],'Le tableau des erreurs.',R`$errors = validateExcursionData($form, $dateChanged);`,"['starts_at' => 'La date de l'excursion doit être dans le futur.']",{play:[['title','Titre','Atlas'],['starts_at','Départ','2020-05-01 10:00'],['capacity','Places','0'],['price','Prix','100'],['difficulty','Difficulté',['facile','intermediaire','difficile','(aucune)']],['dest','Destinations cochées',['oui','non']],['chk','Exiger une date future',['oui','non']]],run:v=>P(vExc(v))});
-F('validateImage',V,2,'Vérifie qu’un fichier envoyé est une image acceptée de 2 Mo maximum.',[['$file','Un élément de $_FILES.']],"'' si l’image est valide, sinon un message.",R`$imageError = validateImage($_FILES['image']);`,"''",{demo:'upload'});
-F('validateReservationData',V,0,'Vérifie le nombre de participants d’une réservation.',[['$data','Tableau avec participants.']],'Le tableau des erreurs.',R`$errors = validateReservationData(['participants' => '0']);`,"['participants' => 'Le nombre de participants doit être un entier strictement positif.']",{play:[['n','Participants','0']],run:v=>P(isPos(v.n)?{}:{participants:'Le nombre de participants doit être un entier strictement positif.'})});
+F('validateEmail',V,'Vérifie le format d’un e-mail.',[],"'' si elle est valide, sinon un message.",R`echo validateEmail('salma@');`,'Adresse e-mail invalide.');
+F('validatePassword',V,'Vérifie qu’un mot de passe fait au moins 8 caractères.',[],"'' s’il est valide, sinon un message.",R`echo validatePassword('abc');`,'Le mot de passe doit contenir au moins 8 caractères.');
+F('isPositiveInteger',V,'Vrai pour un entier supérieur à 0 (9 chiffres maximum).',[],'true ou false.',R`var_dump(isPositiveInteger('5'));
+var_dump(isPositiveInteger('-2'));`,'bool(true)\nbool(false)');
+F('validateLoginData',V,'Contrôle le formulaire de connexion.',[['$data','Tableau avec email et password.']],'[champ => message], ou [] si valide.',R`$errors = validateLoginData(['email' => 'a@b.ma', 'password' => '']);`,"['password' => 'Le mot de passe est obligatoire.']");
+F('validateRegisterData',V,'Contrôle le formulaire d’inscription.',[['$data','Tableau avec display_name, email, password, confirmation.']],'[champ => message], ou [] si valide.',R`$errors = validateRegisterData($data);`,"['confirmation' => 'Les mots de passe ne correspondent pas.']",{play:[['display_name','Nom','Salma'],['email','E-mail','a@b.ma'],['password','Mot de passe','12345678'],['confirmation','Confirmation','1234']],run:v=>P(vRegister(v))});
+F('validateProfileData',V,'Contrôle le formulaire de profil (mot de passe facultatif).',[['$data','Tableau avec display_name, email, password, confirmation.']],'[champ => message], ou [] si valide.',R`$errors = validateProfileData($form);`,'[]');
+F('validateDestinationData',V,'Vérifie que les trois champs d’une destination sont remplis.',[['$data','Tableau avec name, country, description.']],'[champ => message], ou [] si valide.',R`$errors = validateDestinationData($form);`,"['name' => 'Le nom est obligatoire.']");
+F('validateExcursionData',V,'Contrôle tous les champs d’une excursion.',[['$checkFutureDate','false pour accepter une date passée.']],'[champ => message], ou [] si valide.',R`$errors = validateExcursionData($form, $dateChanged);`,"['starts_at' => 'La date de l'excursion doit être dans le futur.']",{play:[['title','Titre','Atlas'],['starts_at','Départ','2020-05-01 10:00'],['capacity','Places','0'],['price','Prix','100'],['difficulty','Difficulté',['facile','intermediaire','difficile','(aucune)']],['dest','Destinations cochées',['oui','non']],['chk','Exiger une date future',['oui','non']]],run:v=>P(vExc(v))});
+F('validateImage',V,'Vérifie qu’il s’agit d’une image JPG, PNG ou WEBP de 2 Mo maximum.',[['$file','Un élément de $_FILES.']],"'' si l’image est valide, sinon un message.",R`$imageError = validateImage($_FILES['image']);`,"''");
+F('validateReservationData',V,'Exige un nombre de participants entier et positif.',[['$data','Tableau avec participants.']],'[champ => message], ou [] si valide.',R`$errors = validateReservationData(['participants' => '0']);`,"['participants' => 'Le nombre de participants doit être un entier strictement positif.']");
 
-F('getDbConnection','database/connection.php',1,'Ouvre la connexion PDO à PostgreSQL au premier appel, puis réutilise la même.',[],'L’objet PDO.',R`$pdo = getDbConnection();`,'object(PDO)',{tip:'Les identifiants sont lus dans les variables d’environnement avec getenv().'});
-F('tableIsAllowed',C,1,'Vérifie qu’un nom de table fait partie de la liste autorisée.',[['$table','Le nom de la table.']],'true ou false.',R`var_dump(tableIsAllowed('users'));`,'bool(true)',{play:[['t','Table','users']],run:v=>B(['users','destinations','excursions','excursion_destinations','reservations'].includes(v.t))});
-F('select',C,0,'Lit des lignes d’une table, avec des conditions facultatives.',[['$table','Le nom de la table.'],['$conditions','Tableau [colonne => valeur], facultatif.']],'La liste des lignes trouvées.',R`$rows = select('destinations', ['country' => 'Maroc']);`,'SELECT * FROM destinations WHERE country = ?',{play:[['c','Pays (vide = tous)','Portugal']],run:v=>"SELECT * FROM destinations"+(v.c?" WHERE country = ?\nValeurs : "+P([v.c]):'')+"\n\n"+P(DEST.filter(d=>!v.c||d.country===v.c))});
-F('findById',C,0,'Lit une seule ligne grâce à son identifiant.',[['$table','Le nom de la table.'],['$id','L’identifiant cherché.']],'La ligne, ou null.',R`$destination = findById('destinations', 1);`,"['id' => 1, 'name' => 'Marrakech', ...]",{play:[['id','id','1']],run:v=>P(DEST.find(d=>d.id==v.id)||null)});
-F('create',C,1,'Ajoute une ligne dans une table.',[['$table','Le nom de la table.'],['$data','Tableau [colonne => valeur].']],'L’id créé, true pour la table de liaison, ou false si la table est refusée.',R`$id = create('destinations', [
+F('getDbConnection','database/connection.php','Ouvre la connexion PDO au premier appel (identifiants lus avec getenv()), puis la réutilise.',[],'L’objet PDO.',R`$pdo = getDbConnection();`,'object(PDO)');
+F('tableIsAllowed',C,'Vrai si la table est dans la liste autorisée.',[],'true ou false.',R`var_dump(tableIsAllowed('users'));`,'bool(true)');
+F('select',C,'Lit des lignes d’une table.',[['$conditions','Tableau [colonne => valeur], facultatif.']],'La liste des lignes trouvées.',R`$rows = select('destinations', ['country' => 'Maroc']);`,'SELECT * FROM destinations WHERE country = ?',{play:[['c','Pays (vide = tous)','Portugal']],run:v=>"SELECT * FROM destinations"+(v.c?" WHERE country = ?\nValeurs : "+P([v.c]):'')+"\n\n"+P(DEST.filter(d=>!v.c||d.country===v.c))});
+F('findById',C,'Lit une ligne par son id.',[],'La ligne, ou null.',R`$destination = findById('destinations', 1);`,"['id' => 1, 'name' => 'Marrakech', ...]");
+F('create',C,'Ajoute une ligne dans une table.',[['$data','Tableau [colonne => valeur].']],'L’id créé, true pour la table de liaison, ou false si la table est refusée.',R`$id = create('destinations', [
     'name' => 'Rabat',
     'country' => 'Maroc',
     'description' => 'Capitale du royaume.'
-]);`,'13',{play:[['name','name','Rabat'],['country','country','Maroc']],run:v=>'INSERT INTO destinations (name, country) VALUES (?, ?) RETURNING *\nValeurs : '+P([v.name,v.country])});
-F('update',C,1,'Modifie les lignes qui correspondent aux conditions.',[['$table','Le nom de la table.'],['$data','Les nouvelles valeurs.'],['$conditions','Les lignes à modifier.']],'true si au moins une ligne a changé.',R`update('reservations', ['status' => 'annulee'], ['id' => 5]);`,'UPDATE reservations SET status = ? WHERE id = ?',{play:[['s','Nouveau statut',['annulee','confirmee','en_attente']],['id','id','5']],run:v=>'UPDATE reservations SET status = ? WHERE id = ?\nValeurs : '+P([v.s,v.id])});
-F('delete',C,1,'Supprime les lignes qui correspondent aux conditions.',[['$table','Le nom de la table.'],['$conditions','Les lignes à supprimer (obligatoire).']],'true si au moins une ligne a été supprimée.',R`delete('excursions', ['id' => 3, 'organizer_id' => 2]);`,'DELETE FROM excursions WHERE id = ? AND organizer_id = ?',{play:[['id','id (vide = aucune condition)','3']],run:v=>v.id?'DELETE FROM excursions WHERE id = ?\nValeurs : '+P([v.id]):'Refusé : aucune condition.\nfalse'});
-F('queryAll',C,1,'Exécute une requête SELECT et renvoie toutes les lignes.',[['$sql','La requête avec des ?.'],['$values','Les valeurs, dans l’ordre des ?.']],'La liste des lignes.',R`$rows = queryAll('SELECT * FROM destinations WHERE country = ?', ['Maroc']);`,"[0 => [...], 1 => [...]]");
-F('queryOne',C,1,'Exécute une requête SELECT et renvoie seulement la première ligne.',[['$sql','La requête avec des ?.'],['$values','Les valeurs.']],'Une ligne, ou null.',R`$row = queryOne('SELECT * FROM users WHERE id = ?', [99]);`,'NULL');
+]);`,'13');
+F('update',C,'Modifie les lignes qui correspondent aux conditions.',[['$data','Nouvelles valeurs [colonne => valeur].'],['$conditions','Lignes visées (obligatoire).']],'true si au moins une ligne a changé.',R`update('reservations', ['status' => 'annulee'], ['id' => 5]);`,'UPDATE reservations SET status = ? WHERE id = ?');
+F('delete',C,'Supprime les lignes qui correspondent aux conditions.',[['$conditions','Lignes visées (obligatoire).']],'true si au moins une ligne a été supprimée.',R`delete('excursions', ['id' => 3, 'organizer_id' => 2]);`,'DELETE FROM excursions WHERE id = ? AND organizer_id = ?',{play:[['id','id (vide = aucune condition)','3']],run:v=>v.id?'DELETE FROM excursions WHERE id = ?\nValeurs : '+P([v.id]):'Refusé : aucune condition.\nfalse'});
+F('queryAll',C,'Exécute un SELECT et renvoie toutes les lignes.',[['$sql','La requête avec des ?.'],['$values','Les valeurs, dans l’ordre des ?.']],'La liste des lignes.',R`$rows = queryAll('SELECT * FROM destinations WHERE country = ?', ['Maroc']);`,"[0 => [...], 1 => [...]]");
+F('queryOne',C,'Exécute un SELECT et renvoie la première ligne.',[['$sql','La requête avec des ?.'],['$values','Les valeurs, dans l’ordre des ?.']],'Une ligne, ou null.',R`$row = queryOne('SELECT * FROM users WHERE id = ?', [99]);`,'NULL');
 
-F('registerUser',A,1,'Crée un compte membre en hachant son mot de passe.',[['$displayName','Le nom affiché.'],['$email','L’e-mail.'],['$password','Le mot de passe en clair.']],'L’id du nouveau compte.',R`$id = registerUser('Imane', 'imane@test.ma', 'motdepasse1');`,'8');
-F('getUserByEmail',A,1,'Cherche un compte par e-mail, majuscules ignorées.',[['$email','L’e-mail cherché.']],'La ligne complète (avec le hash), ou null.',R`$user = getUserByEmail('SALMA@tripmate.test');`,"['id' => 2, 'display_name' => 'Salma Amrani', ...]",{play:[['e','E-mail','SALMA@tripmate.test']],run:v=>P(USERS.find(u=>u.email===v.e.toLowerCase())||null)});
-F('getUserById',A,0,'Cherche un compte par son id, sans le mot de passe.',[['$id','L’identifiant.']],'La ligne, ou null.',R`$user = getUserById(2);`,"['id' => 2, 'display_name' => 'Salma Amrani', ...]",{play:[['id','id','2']],run:v=>P(USERS.find(u=>u.id==v.id)||null)});
-F('emailExists',A,1,'Indique si un e-mail est déjà pris par un autre compte.',[['$email','L’e-mail à tester.'],['$ignoredId','Id du compte à ignorer (0 par défaut).']],'true ou false.',R`emailExists('salma@tripmate.test');     // true
-emailExists('salma@tripmate.test', 2);  // false`,'bool(false)',{play:[['e','E-mail','salma@tripmate.test'],['i','Id ignoré','0']],run:v=>B(USERS.some(u=>u.email===v.e.toLowerCase()&&u.id!=v.i))});
+F('registerUser',A,'Crée un compte membre en hachant son mot de passe.',[['$password','En clair ; seul le hash est enregistré.']],'L’id du nouveau compte.',R`$id = registerUser('Imane', 'imane@test.ma', 'motdepasse1');`,'8');
+F('getUserByEmail',A,'Cherche un compte par e-mail, majuscules ignorées.',[],'La ligne complète (avec le hash), ou null.',R`$user = getUserByEmail('SALMA@tripmate.test');`,"['id' => 2, 'display_name' => 'Salma Amrani', ...]");
+F('getUserById',A,'Cherche un compte par id, sans le hash du mot de passe.',[],'La ligne, ou null.',R`$user = getUserById(2);`,"['id' => 2, 'display_name' => 'Salma Amrani', ...]");
+F('emailExists',A,'Vrai si un autre compte utilise cet e-mail.',[['$ignoredId','Compte à ignorer (utile pour le profil).']],'true ou false.',R`emailExists('salma@tripmate.test');     // true
+emailExists('salma@tripmate.test', 2);  // false`,'',{play:[['e','E-mail','salma@tripmate.test'],['i','Id ignoré','0']],run:v=>B(USERS.some(u=>u.email===v.e.toLowerCase()&&u.id!=v.i))});
 
-F('excursionBaseQuery',Q,2,'Fournit le début de requête commun aux lectures d’excursions : organisateur, inscrits et destinations.',[],'Un texte SQL sans WHERE.',R`$sql = excursionBaseQuery() . ' WHERE e.id = ?';`,'SELECT e.*, u.display_name AS organizer_name, ... WHERE e.id = ?');
-F('getPublicExcursions',Q,1,'Liste les excursions à venir, filtrées si besoin.',[['$search','Texte cherché dans le titre.'],['$difficulty','Difficulté voulue.'],['$destinationId','Id d’une destination.']],'La liste des excursions, triée par date.',R`$excursions = getPublicExcursions('atlas', 'difficile');`,"[0 => ['title' => 'Randonnée dans l'Atlas', ...]]",{play:[['q','Recherche',''],['d','Difficulté',['','facile','intermediaire','difficile']],['dest','Id destination','']],run:v=>P(EXC.filter(e=>e.title.toLowerCase().includes(v.q.toLowerCase())&&(!v.d||e.difficulty===v.d)&&(!v.dest||e.dest.includes(+v.dest))).map(e=>e.title))});
-F('getExcursionDetails',Q,1,'Charge une excursion avec son organisateur, ses inscrits et ses destinations.',[['$id','L’id de l’excursion.']],'La ligne, ou null.',R`$excursion = getExcursionDetails(1);`,"['title' => 'Randonnée dans l'Atlas', 'organizer_name' => 'Salma Amrani', 'registered' => 3, ...]",{play:[['id','id','1']],run:v=>{const e=EXC.find(e=>e.id==v.id);return P(e?full(e):null)}});
-F('getMemberExcursions',Q,1,'Liste les excursions organisées par un membre.',[['$userId','L’id de l’organisateur.']],'La liste des excursions.',R`$excursions = getMemberExcursions(2);`,"[0 => [...], 1 => [...]]",{play:[['u','Id organisateur','2']],run:v=>P(EXC.filter(e=>e.org==v.u).map(e=>e.title))});
-F('getExcursionDestinationIds',Q,1,'Donne les ids des destinations d’une excursion.',[['$excursionId','L’id de l’excursion.']],'Une liste d’entiers.',R`$ids = getExcursionDestinationIds(1);`,'[1, 6]',{play:[['id','Id excursion','1']],run:v=>P((EXC.find(e=>e.id==v.id)||{dest:[]}).dest)});
-F('saveExcursionDestinations',Q,2,'Remplace les destinations d’une excursion : supprime les anciens liens puis crée les nouveaux.',[['$excursionId','L’id de l’excursion.'],['$destinationIds','La liste des ids.']],'Rien.',R`saveExcursionDestinations(1, [1, 6]);`,'2 lignes dans excursion_destinations',{play:[['ids','Ids séparés par des virgules','1,6']],run:v=>'DELETE FROM excursion_destinations WHERE excursion_id = 1;\n'+v.ids.split(',').filter(x=>x.trim()).map(x=>'INSERT INTO excursion_destinations VALUES (1, '+x.trim()+');').join('\n')});
-F('saveExcursion',Q,2,'Crée ou modifie une excursion et ses destinations dans une seule transaction.',[['$excursionId','0 pour créer, sinon l’id à modifier.'],['$userId','L’organisateur.'],['$data','Les colonnes à enregistrer.'],['$destinationIds','Les ids des destinations.']],'true si tout est enregistré, false sinon.',R`if (saveExcursion(0, 2, $excursionData, [1, 6])) {
+F('excursionBaseQuery',Q,'Début de requête commun : excursion, organisateur, inscrits et destinations.',[],'Un texte SQL sans WHERE.',R`$sql = excursionBaseQuery() . ' WHERE e.id = ?';`,'SELECT e.*, u.display_name AS organizer_name, ... WHERE e.id = ?');
+F('getPublicExcursions',Q,'Liste les excursions à venir. Tous les filtres sont facultatifs.',[['$search','Texte cherché dans le titre.']],'La liste des excursions, triée par date.',R`$excursions = getPublicExcursions('atlas', 'difficile');`,"[0 => ['title' => 'Randonnée dans l'Atlas', ...]]",{play:[['q','Recherche',''],['d','Difficulté',['','facile','intermediaire','difficile']],['dest','Id destination','']],run:v=>P(EXC.filter(e=>e.title.toLowerCase().includes(v.q.toLowerCase())&&(!v.d||e.difficulty===v.d)&&(!v.dest||e.dest.includes(+v.dest))).map(e=>e.title))});
+F('getExcursionDetails',Q,'Charge une excursion avec organisateur, inscrits et destinations.',[],'La ligne, ou null.',R`$excursion = getExcursionDetails(1);`,"['title' => 'Randonnée dans l'Atlas', 'organizer_name' => 'Salma Amrani', 'registered' => 3, ...]");
+F('getMemberExcursions',Q,'Liste les excursions organisées par un membre.',[],'La liste des excursions.',R`$excursions = getMemberExcursions(2);`,"[0 => [...], 1 => [...]]");
+F('getExcursionDestinationIds',Q,'Donne les ids des destinations d’une excursion.',[],'Une liste d’entiers.',R`$ids = getExcursionDestinationIds(1);`,'[1, 6]');
+F('saveExcursionDestinations',Q,'Remplace les destinations d’une excursion (supprime puis recrée les liens).',[],'Rien.',R`saveExcursionDestinations(1, [1, 6]);`,'2 lignes dans excursion_destinations');
+F('saveExcursion',Q,'Crée ou modifie une excursion et ses destinations dans une seule transaction.',[['$excursionId','0 pour créer, sinon l’id à modifier.'],['$data','Colonnes à enregistrer.']],'true ou false.',R`if (saveExcursion(0, 2, $excursionData, [1, 6])) {
     setFlash('success', 'Excursion créée.');
-}`,'bool(true)',{demo:'tx'});
-F('getDestinations',Q,0,'Liste toutes les destinations par ordre alphabétique.',[],'La liste des destinations.',R`$destinations = getDestinations();`,"[0 => ['name' => 'Agadir', ...], ...]");
-F('destinationNameExists',Q,1,'Indique si une autre destination porte déjà ce nom.',[['$name','Le nom à tester.'],['$ignoredId','Id à ignorer (0 par défaut).']],'true ou false.',R`var_dump(destinationNameExists(' marrakech '));`,'bool(true)',{play:[['n','Nom',' marrakech '],['i','Id ignoré','0']],run:v=>B(DEST.some(d=>d.name.toLowerCase()===v.n.trim().toLowerCase()&&d.id!=v.i))});
-F('destinationIsLinked',Q,1,'Indique si une destination est utilisée par au moins une excursion.',[['$destinationId','L’id de la destination.']],'true ou false.',R`var_dump(destinationIsLinked(10)); // Dakhla`,'bool(false)',{play:[['id','Id destination (1 à 12)','10']],run:v=>B(EXC.some(e=>e.dest.includes(+v.id)))});
-F('getMemberReservations',Q,1,'Liste les réservations d’un membre avec le titre et la date de l’excursion.',[['$userId','L’id du membre.']],'La liste, de la plus récente à la plus ancienne.',R`$reservations = getMemberReservations(2);`,"[0 => ['title' => 'Barcelone moderniste', 'status' => 'confirmee', ...]]");
-F('getActiveReservation',Q,1,'Cherche la réservation en cours d’un membre pour une excursion.',[['$userId','L’id du membre.'],['$excursionId','L’id de l’excursion.']],'La réservation, ou null.',R`$alreadyBooked = getActiveReservation(3, 1);`,"['id' => 1, 'participants' => 2, 'status' => 'confirmee']");
-F('checkReservation',Q,2,'Vérifie les règles métier avant de réserver.',[['$userId','Le membre.'],['$excursion','L’excursion, ou null.'],['$participants','Le nombre de places voulues.']],"'' si c’est possible, sinon la raison du refus.",R`$error = checkReservation(2, $excursion, 1);`,'Vous ne pouvez pas réserver votre propre excursion.',{play:[['u','Membre',['7 - Omar','2 - Salma (organisatrice)','3 - Youssef (déjà inscrit)']],['n','Participants (9 places libres)','2'],['past','Déjà commencée ?',['non','oui']]],run:v=>{const u=+v.u[0];return P(u===2?'Vous ne pouvez pas réserver votre propre excursion.':v.past==='oui'?'Cette excursion a déjà commencé.':u===3?'Vous avez déjà une réservation active pour cette excursion.':+v.n>9?'Il ne reste pas assez de places pour cette réservation.':'')}});
-F('createReservation',Q,2,'Crée une réservation confirmée en verrouillant l’excursion pendant l’opération.',[['$userId','Le membre.'],['$excursionId','L’excursion.'],['$participants','Le nombre de places.']],"'' en cas de succès, sinon un message d’erreur.",R`$error = createReservation(7, 1, 2);
+}`,'bool(true)');
+F('getDestinations',Q,'Liste toutes les destinations par ordre alphabétique.',[],'La liste des destinations.',R`$destinations = getDestinations();`,"[0 => ['name' => 'Agadir', ...], ...]");
+F('destinationNameExists',Q,'Vrai si une autre destination porte ce nom (casse et espaces ignorés).',[['$ignoredId','Destination à ignorer.']],'true ou false.',R`var_dump(destinationNameExists(' marrakech '));`,'bool(true)');
+F('destinationIsLinked',Q,'Vrai si au moins une excursion utilise cette destination.',[],'true ou false.',R`var_dump(destinationIsLinked(10)); // Dakhla`,'bool(false)');
+F('getMemberReservations',Q,'Liste les réservations d’un membre avec le titre et la date de l’excursion.',[],'La liste, de la plus récente à la plus ancienne.',R`$reservations = getMemberReservations(2);`,"[0 => ['title' => 'Barcelone moderniste', 'status' => 'confirmee', ...]]");
+F('getActiveReservation',Q,'Cherche la réservation en cours d’un membre pour une excursion.',[],'La réservation, ou null.',R`$alreadyBooked = getActiveReservation(3, 1);`,"['id' => 1, 'participants' => 2, 'status' => 'confirmee']");
+F('checkReservation',Q,'Vérifie les règles métier avant de réserver.',[['$excursion','Ligne de la table excursions, ou null.']],"'' si c’est possible, sinon la raison du refus.",R`$error = checkReservation(2, $excursion, 1);`,'Vous ne pouvez pas réserver votre propre excursion.',{play:[['u','Membre',['7 - Omar','2 - Salma (organisatrice)','3 - Youssef (déjà inscrit)']],['n','Participants (9 places libres)','2'],['past','Déjà commencée ?',['non','oui']]],run:v=>{const u=+v.u[0];return P(u===2?'Vous ne pouvez pas réserver votre propre excursion.':v.past==='oui'?'Cette excursion a déjà commencé.':u===3?'Vous avez déjà une réservation active pour cette excursion.':+v.n>9?'Il ne reste pas assez de places pour cette réservation.':'')}});
+F('createReservation',Q,'Crée une réservation confirmée en verrouillant l’excursion pendant l’opération.',[],"'' en cas de succès, sinon un message d’erreur.",R`$error = createReservation(7, 1, 2);
 if ($error !== '') {
     setFlash('error', $error);
 }`,"''",{demo:'race'});
-F('statsDestinationsCount',Q,2,'Compte les excursions de chaque destination, y compris celles qui n’en ont aucune.',[],'Lignes name, country, nb_excursions.',R`$byDestination = statsDestinationsCount();`,"['name' => 'Marrakech', 'country' => 'Maroc', 'nb_excursions' => 3]",{demo:'agg'});
-F('statsByCountry',Q,3,'Calcule le nombre d’excursions et le prix moyen par pays.',[],'Lignes country, nb_excursions, prix_moyen.',R`$byCountry = statsByCountry();`,"['country' => 'Portugal', 'nb_excursions' => 1, 'prix_moyen' => '890.00']",{tip:'DISTINCT dans la sous-requête évite de compter deux fois une excursion qui visite deux villes du même pays.'});
-F('statsPopularDestinations',Q,2,'Liste les destinations liées à au moins 3 excursions.',[],'Lignes name, country, nb_excursions.',R`$popular = statsPopularDestinations();`,"['name' => 'Marrakech', 'nb_excursions' => 3]",{demo:'agg'});
+F('statsDestinationsCount',Q,'Nombre d’excursions par destination, même à zéro.',[],'Lignes name, country, nb_excursions.',R`$byDestination = statsDestinationsCount();`,"['name' => 'Marrakech', 'country' => 'Maroc', 'nb_excursions' => 3]");
+F('statsByCountry',Q,'Nombre d’excursions et prix moyen par pays. DISTINCT compte chaque excursion une seule fois par pays.',[],'Lignes country, nb_excursions, prix_moyen.',R`$byCountry = statsByCountry();`,"['country' => 'Portugal', 'nb_excursions' => 1, 'prix_moyen' => '890.00']");
+F('statsPopularDestinations',Q,'Liste les destinations liées à au moins 3 excursions.',[],'Lignes name, country, nb_excursions.',R`$popular = statsPopularDestinations();`,"['name' => 'Marrakech', 'nb_excursions' => 3]");
 
 /* Fonctions natives : [groupe, nom, rôle, exemple, résultat] */
 const NATIVE = [
@@ -704,7 +662,6 @@ const EXC = DATA.e.map(e => ({id:e.id, title:e.title, difficulty:e.difficulty, o
   price:+e.price, reg:e.registered, start:e.starts_at, img:e.image_path, oname:e.organizer_name, dnames:e.destinations,
   dest:DATA.l.filter(l => l.excursion_id === e.id).map(l => l.destination_id)}));
 const byId = (list, id) => list.find(x => x.id == id);
-const full = e => ({id:e.id, title:e.title, capacity:e.cap, organizer_name:e.oname, registered:e.reg, destinations:e.dnames});
 
 /* ---------- Outils ---------- */
 const $ = (s, r=document) => r.querySelector(s);
@@ -726,10 +683,6 @@ const bytes = s => new TextEncoder().encode(s).length;
 const isId = s => /^\d{1,9}$/.test(s);
 const isPos = s => isId(s) && +s > 0;
 const isNum = s => /^\s*[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?\s*$/i.test(s);
-const pad = n => String(n).padStart(2, '0');
-const fmtDate = d => `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-const numfmt = n => n.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-const price = n => n == 0 ? 'Gratuit' : numfmt(n) + ' MAD';
 const vEmail = e => /^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(e) ? '' : 'Adresse e-mail invalide.';
 const vPass = p => bytes(p) < 8 ? 'Le mot de passe doit contenir au moins 8 caractères.' : '';
 function vLogin(d){const e={};if(vEmail(d.email))e.email=vEmail(d.email);if(d.password==='')e.password='Le mot de passe est obligatoire.';return e;}
@@ -737,12 +690,6 @@ function vRegister(d){const e=vLogin(d);
   if(d.display_name==='')e.display_name='Le nom affiché est obligatoire.';else if(bytes(d.display_name)>100)e.display_name='Le nom affiché est trop long.';
   if(vPass(d.password))e.password=vPass(d.password);
   if(d.password!==d.confirmation)e.confirmation='Les mots de passe ne correspondent pas.';return e;}
-function vProfile(d){const e={};
-  if(d.display_name==='')e.display_name='Le nom affiché est obligatoire.';
-  if(vEmail(d.email))e.email=vEmail(d.email);
-  if(d.password!==''){if(vPass(d.password))e.password=vPass(d.password);if(d.password!==d.confirmation)e.confirmation='Les mots de passe ne correspondent pas.';}
-  return e;}
-function vDest(d){const e={};if(d.name==='')e.name='Le nom est obligatoire.';if(d.country==='')e.country='Le pays est obligatoire.';if(d.description==='')e.description='La description est obligatoire.';return e;}
 function vExc(d){const e={};if(d.title==='')e.title='Le titre est obligatoire.';
   const t=Date.parse(d.starts_at.replace(' ','T'));
   if(isNaN(t))e.starts_at="La date et l'heure de départ sont obligatoires.";
@@ -767,7 +714,7 @@ function hl(code) {
   return out + esc(code.slice(last));
 }
 const pre = (c, w) => `<pre${w ? ' class="wrap"' : ''}><code>${hl(c)}</code></pre>`;
-const codebox = (c, out) => `<div class="codebox${out !== undefined ? ' hasout' : ''}">${pre(c)}<button class="copy" type="button">Copier</button></div>` + (out !== undefined ? `<div class="out">${esc(out)}</div>` : '');
+const codebox = (c, out) => `<div class="codebox${out ? ' hasout' : ''}">${pre(c)}<button class="copy" type="button">Copier</button></div>` + (out ? `<div class="out">${esc(out)}</div>` : '');
 const field = (k, label, val) => `<label>${esc(label)}` + (Array.isArray(val)
   ? `<select data-k="${k}">${val.map(o => `<option value="${esc(o)}">${esc(o === '' ? '(toutes)' : o)}</option>`).join('')}</select>`
   : `<input type="text" data-k="${k}" value="${esc(val)}">`) + '</label>';
@@ -788,50 +735,13 @@ const rid = () => Math.random().toString(36).slice(2, 10);
 
 /* ---------- Démonstrations ---------- */
 const DEMOS = {
-archi(el) {
-  const steps = [['Navigateur','Tu cliques sur « Mes excursions ». Le navigateur envoie GET /pages/member/index.php.'],
-    ['Page PHP','pages/member/index.php démarre et charge ses outils.'],
-    ['includes/','requireLogin() vérifie que tu es connecté, currentUser() dit qui tu es.'],
-    ['database/','getMemberExcursions(2) prépare la requête SQL.'],
-    ['PostgreSQL','La base exécute la requête et renvoie 4 lignes.'],
-    ['Affichage','header.php, la boucle foreach puis footer.php fabriquent le HTML renvoyé au navigateur.']];
-  el.innerHTML = `<p>Suis le trajet d’une requête.</p><div class="flow">${steps.map((s, i) => `<button data-i="${i}">${i+1}. ${s[0]}</button>`).join('')}</div><div class="live"></div><div class="row" style="margin-top:14px"><button class="btn">Étape suivante →</button></div>`;
-  let i = 0; const bs = $$('.flow button', el);
-  const show = n => { i = n; bs.forEach((b, j) => b.classList.toggle('on', j === i)); $('.live', el).textContent = steps[i][1]; };
-  onSeg(el, show, '.flow'); $('.btn', el).onclick = () => show((i + 1) % steps.length); show(0);
-},
-vars(el) {
-  el.innerHTML = `<div class="row"><label>Capacité : <b id="c1"></b><input type="range" min="1" max="20" value="12" data-k="cap"></label><label>Inscrits : <b id="c2"></b><input type="range" min="0" max="20" value="3" data-k="reg"></label></div><div class="live"></div>`;
-  onInput(el, v => {
-    const cap = +v.cap, reg = Math.min(+v.reg, cap), left = cap - reg;
-    $('#c1', el).textContent = cap; $('#c2', el).textContent = reg;
-    const br = left === 0 ? 0 : left <= 3 ? 1 : 2;
-    const msg = ['Complet', 'Dépêchez-vous !', 'Places disponibles'][br];
-    $('.live', el).innerHTML = pre(`$excursion = ['capacity' => ${cap}, 'registered' => ${reg}];\n$left = $excursion['capacity'] - $excursion['registered']; // ${left}\n\n` +
-      ["if ($left === 0) { $message = 'Complet'; }", "elseif ($left <= 3) { $message = 'Dépêchez-vous !'; }", "else { $message = 'Places disponibles'; }"].map((l, i) => (i === br ? '▶ ' : '  ') + l).join('\n')) +
-      seats(Array.from({length:cap}, (_, i) => i < reg ? 'a' : '')) + `<b>${msg}</b> (${left} place${left > 1 ? 's' : ''} libre${left > 1 ? 's' : ''})`;
-  });
-},
-price(el) {
-  el.innerHTML = `<div class="row"><label>Prix<input type="number" min="0" step="10" value="180" data-k="p"></label><button class="btn ghost">Mettre à 0</button></div><div class="live"></div>`;
-  $('.btn', el).onclick = () => { const i = $('input', el); i.value = 0; i.dispatchEvent(new Event('input', {bubbles:true})); };
-  onInput(el, v => { const n = Math.max(0, +v.p || 0);
-    $('.live', el).innerHTML = pre(`echo formatPrice(${n});\n// ${n == 0 ? 'Le if est vrai : premier return.' : 'Le if est faux : second return.'}`) + `<p style="margin:10px 0 0;font-size:1.4rem"><b>${price(n)}</b></p>`; });
-},
-include(el) {
-  el.innerHTML = `<div class="row">${field('t', 'Valeur de $pageTitle', 'Mes excursions')}<label class="check"><input type="checkbox" data-k="h" checked>header.php</label><label class="check"><input type="checkbox" data-k="f" checked>footer.php</label></div><div class="cols"><div class="a"></div><div class="mock"></div></div>`;
-  onInput(el, v => {
-    $('.a', el).innerHTML = pre(`$pageTitle = ${P(v.t)};\n` + (v.h ? "require 'header.php';\n" : '') + `echo '<h1>' . escapeHtml($pageTitle) . '</h1>';` + (v.f ? "\nrequire 'footer.php';" : ''), true);
-    $('.mock', el).innerHTML = `<div style="background:var(--soft);font-size:.85rem">🗂 ${v.h ? esc(v.t) + ' | TripMate' : 'Sans titre (pas de &lt;head&gt;)'}</div>` + (v.h ? '<div class="h"><b>TripMate.</b> · Excursions · Statistiques</div>' : '') + `<div><h3 style="margin:12px 0">${esc(v.t)}</h3></div>` + (v.f ? '<div class="ft">TripMate — excursions locales</div>' : '');
-  });
-},
 loop(el) {
   let items = ['Atlas', 'Merzouga'];
   el.innerHTML = `<div class="row"><label>Nouvelle excursion<input type="text" value="Toubkal"></label><button class="btn">Ajouter</button><button class="btn ghost">Vider</button></div><div class="cols"><div class="a"></div><div class="live"></div></div>`;
   const draw = () => {
     const html = items.length ? items.map(t => `<li>${esc(t)}</li>`).join('\n') : '<p>Aucune excursion.</p>';
     $('.a', el).innerHTML = pre(`<?php if (empty($items)): ?>\n  <p>Aucune excursion.</p>\n<?php else: foreach ($items as $t): ?>\n  <li><?= escapeHtml($t) ?></li>\n<?php endforeach; endif; ?>`) + `<div class="out" style="margin-top:0">${esc(html)}</div>`;
-    $('.live', el).innerHTML = '<b>Ce que voit le visiteur</b>' + (items.length ? `<ul>${html}</ul>` : html);
+    $('.live', el).innerHTML = '<b>Aperçu</b>' + (items.length ? `<ul>${html}</ul>` : html);
   };
   $('.btn', el).onclick = () => { const t = $('input', el).value.trim(); if (t && items.length < 8) items.push(t); draw(); };
   $('.ghost', el).onclick = () => { items = []; draw(); }; draw();
@@ -841,18 +751,8 @@ http(el) {
   el.innerHTML = seg(['GET', 'POST']) + `<div class="row">${field('n', 'Attribut name', 'q')}${field('v', 'Valeur saisie', 'atlas')}</div><div class="live"></div>`;
   const draw = () => { const v = vals(el), q = encodeURIComponent(v.n) + '=' + encodeURIComponent(v.v);
     $('.live', el).innerHTML = pre(m === 0 ? `GET /index.php${v.n ? '?' + q : ''}\n\n// En PHP\n$_GET = ${P(v.n ? {[v.n]:v.v} : [])}` : `POST /index.php\n\n${v.n ? q : ''}\n\n// En PHP\n$_POST = ${P(v.n ? {[v.n]:v.v} : [])}`, true) +
-      `<p style="margin:10px 0 0">${!v.n ? '<span class="bad">Sans attribut name, le navigateur n’envoie rien.</span>' : m === 0 ? 'La donnée est visible dans l’URL : on peut partager le lien.' : 'La donnée voyage dans le corps de la requête.'}</p>`; };
+      `<p style="margin:10px 0 0">${!v.n ? '<span class="bad">Sans attribut name, le navigateur n’envoie rien.</span>' : m === 0 ? 'Visible dans l’URL : le lien se partage.' : 'Envoyée dans le corps de la requête.'}</p>`; };
   onSeg(el, i => { m = i; draw(); }); onInput(el, draw);
-},
-docker(el) {
-  let up = false;
-  const info = ['<b>web</b> : Apache + PHP 8.3. Ton navigateur y accède sur localhost:8080.', '<b>db</b> : PostgreSQL 16. Depuis le conteneur web, on l’appelle <code>db:5432</code>.', '<b>pgadmin</b> : interface web pour explorer la base sur localhost:8081.'];
-  el.innerHTML = `<div class="row"><button class="btn">docker compose up</button><button class="btn ghost">docker compose down</button></div><div class="flow">${['web :8080','db :5432','pgadmin :8081'].map((s, i) => `<button data-i="${i}">${s}</button>`).join('')}</div><div class="live"></div>`;
-  const draw = t => { $$('.flow button', el).forEach(b => b.classList.toggle('on', up)); $('.live', el).innerHTML = t; };
-  $('.btn', el).onclick = () => { up = true; draw('<span class="ok">3 conteneurs démarrés.</span> Clique sur l’un d’eux.'); };
-  $('.ghost', el).onclick = () => { up = false; draw('Conteneurs arrêtés. Les données restent dans le volume <code>tripmate_db_data</code>.'); };
-  $('.flow', el).onclick = e => { const b = e.target.closest('button'); if (b && up) draw(info[b.dataset.i]); };
-  draw('Aucun conteneur ne tourne.');
 },
 session(el) {
   let s = {}, id = rid(), page = 'Accueil';
@@ -866,28 +766,16 @@ session(el) {
 },
 flash(el) {
   el.innerHTML = `<div class="row"><label>Message<input type="text" value="Réservation confirmée."></label><button class="btn">Valider et rediriger</button><button class="btn ghost">Actualiser (F5)</button></div><div class="mock"></div><div class="a" style="margin-top:12px"></div>`;
-  const draw = (page, msg, log) => { $('.mock', el).innerHTML = `<div class="h">TripMate. · ${page}</div>${msg ? `<div class="flash">${esc(msg)}</div>` : ''}<div style="min-height:60px">${msg ? 'Le message s’affiche. Actualise pour voir la suite.' : 'Contenu de la page.'}</div>`; $('.a', el).innerHTML = pre(log, true); };
+  const draw = (page, msg, log) => { $('.mock', el).innerHTML = `<div class="h">TripMate. · ${page}</div>${msg ? `<div class="flash">${esc(msg)}</div>` : ''}<div style="min-height:60px">${msg ? 'Actualise maintenant.' : ''}</div>`; $('.a', el).innerHTML = pre(log, true); };
   $('.btn', el).onclick = () => { const m = $('input', el).value || 'OK'; draw('reservations.php', m, `setFlash('success', ${P(m)});\nredirect('reservations.php');\n// Page suivante\ngetFlash('success'); // ${P(m)}, puis effacé`); };
   $('.ghost', el).onclick = () => draw('reservations.php', '', "getFlash('success'); // NULL");
   draw('excursion.php', '', '// $_SESSION est vide');
 },
-valid(el) {
-  el.innerHTML = `<div class="row">${field('display_name', 'Nom', '')}${field('email', 'E-mail', 'salma@')}${field('password', 'Mot de passe', 'abc')}${field('confirmation', 'Confirmation', 'abc')}</div><div class="live"></div>`;
-  onInput(el, v => { const e = vRegister(v), n = Object.keys(e).length;
-    $('.live', el).innerHTML = pre('$errors = ' + P(e), true) + `<p style="margin:10px 0 0" class="${n ? 'bad' : 'ok'}">${n ? n + ' erreur(s) : empty($errors) vaut false, on n’enregistre pas.' : 'empty($errors) vaut true : on peut enregistrer !'}</p>`; });
-},
 hash(el) {
   let stored = null, secret = null;
-  el.innerHTML = `<div class="row"><label>Mot de passe à l’inscription<input type="text" id="p1" value="monSecret123"></label><button class="btn">password_hash()</button></div><div class="a"></div><div class="row" style="margin-top:14px"><label>Mot de passe à la connexion<input type="text" id="p2" value="monSecret123"></label><button class="btn ghost">password_verify()</button></div><div class="live">Crée d’abord un hash. Clique deux fois pour voir qu’il change.</div>`;
+  el.innerHTML = `<div class="row"><label>Mot de passe à l’inscription<input type="text" id="p1" value="monSecret123"></label><button class="btn">password_hash()</button></div><div class="a"></div><div class="row" style="margin-top:14px"><label>Mot de passe à la connexion<input type="text" id="p2" value="monSecret123"></label><button class="btn ghost">password_verify()</button></div><div class="live">Crée un hash (deux fois pour voir qu’il change).</div>`;
   $('.btn', el).onclick = () => { secret = $('#p1', el).value; stored = fakeHash(rid() + secret); $('.a', el).innerHTML = pre('// Enregistré en base (simulation)\n' + stored, true); };
   $('.ghost', el).onclick = () => { if (!stored) return; const ok = $('#p2', el).value === secret; $('.live', el).innerHTML = `<span class="${ok ? 'ok' : 'bad'}">${B(ok)} — ${ok ? 'connexion acceptée' : 'E-mail ou mot de passe incorrect.'}</span>`; };
-},
-access(el) {
-  el.innerHTML = seg(['Visiteur', 'Membre', 'Admin']) + '<div class="live"></div>';
-  const draw = w => {
-    const pages = [['public/index.php','aucune',''],['auth/login.php','requireGuest()',w ? '/public/index.php' : ''],['pages/member/index.php','requireLogin()',w ? '' : '/auth/login.php'],['pages/admin/destinations.php','requireAdmin()',w === 2 ? '' : w ? '/public/index.php' : '/auth/login.php']];
-    $('.live', el).innerHTML = `<div class="tbl"><table><tr><th>Page</th><th>Protection</th><th>Résultat</th></tr>${pages.map(p => `<tr><td><code>${p[0]}</code></td><td>${p[1]}</td><td class="${p[2] ? 'bad' : 'ok'}">${p[2] ? '→ ' + p[2] : '✓ Accès autorisé'}</td></tr>`).join('')}</table></div>`; };
-  onSeg(el, draw); draw(0);
 },
 xss(el) {
   el.innerHTML = `<div class="row">${field('t', 'Titre saisi', '<b style="color:red">Atlas</b> & dunes')}</div><div class="cols"><div><h3 class="bad">Sans escapeHtml()</h3><iframe sandbox title="Aperçu non protégé" style="width:100%;height:90px;border:1px solid var(--line);border-radius:10px;background:#fff"></iframe></div><div><h3 class="ok">Avec escapeHtml()</h3><div class="live"></div></div></div><div class="a" style="margin-top:12px"></div>`;
@@ -895,7 +783,7 @@ xss(el) {
 },
 upload(el) {
   const samples = [['montagne.jpg','image/jpeg',350000,'atlas-hike.jpg'],['plan.pdf','application/pdf',120000],['geant.png','image/png',5000000],['piege.jpg','text/plain',2000]];
-  el.innerHTML = seg(samples.map(s => s[0]), -1) + `<div class="row"><label>…ou choisis un fichier sur ton ordinateur (il reste chez toi)<input type="file"></label></div><div class="live">Choisis un fichier pour lancer la simulation.</div>`;
+  el.innerHTML = seg(samples.map(s => s[0]), -1) + `<div class="row"><label>Ou un fichier local<input type="file"></label></div><div class="live">Choisis un fichier.</div>`;
   const run = (name, type, size, src) => {
     const ext = {'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[type] || '';
     const err = size > 2097152 ? "L'image ne doit pas dépasser 2 Mo." : ext ? '' : 'Choisissez une image JPG, PNG ou WEBP.';
@@ -910,18 +798,18 @@ upload(el) {
     run(f.name, type, f.size, URL.createObjectURL(f)); };
 },
 trycatch(el) {
-  el.innerHTML = `<div class="row"><label class="check"><input type="checkbox" data-k="err">Provoquer une erreur à l’étape 2</label><button class="btn">Exécuter</button></div><div class="lines"></div>`;
+  el.innerHTML = `<div class="row"><label class="check"><input type="checkbox" data-k="err">Provoquer une erreur à l’étape 2</label></div><div class="lines"></div>`;
   const L = ['try {', "    echo 'Étape 1';", "    create('destinations', $form); // Étape 2", "    echo 'Étape 3';", '} catch (Exception $error) {', "    echo 'Enregistrement impossible';", '}', "echo 'Fin';"];
-  const draw = path => { $('.lines', el).innerHTML = L.map((l, i) => `<button class="${path.includes(i) ? 'on' : ''}" style="${path.length && !path.includes(i) ? 'opacity:.4' : ''}">${hl(l)}</button>`).join(''); };
-  $('.btn', el).onclick = () => draw(vals(el).err ? [0,1,2,4,5,6,7] : [0,1,2,3,7]); draw([]);
+  const draw = path => { $('.lines', el).innerHTML = L.map((l, i) => `<div class="${path.includes(i) ? 'on' : ''}" style="${path.includes(i) ? '' : 'opacity:.4'}">${hl(l)}</div>`).join(''); };
+  onInput(el, v => draw(v.err ? [0,1,2,4,5,6,7] : [0,1,2,3,7]));
 },
 sql(el) {
   el.innerHTML = `<div class="row">${field('e', 'E-mail saisi', "' OR '1'='1")}</div><div class="cols"><div><h3 class="bad">Concaténation (dangereux)</h3><div class="a"></div></div><div><h3 class="ok">Requête préparée</h3><div class="b"></div></div></div>`;
   onInput(el, v => {
     const inj = /'\s*or\s+'?(\w+)'?\s*=\s*'?\1'?/i.test(v.e), broken = !inj && v.e.includes("'");
     const safe = USERS.filter(u => u.email === v.e), show = r => table(['id','email'], r.map(u => [u.id, u.email]));
-    $('.a', el).innerHTML = pre(`SELECT * FROM users WHERE email = '${v.e}'`, true) + (broken ? '<p class="bad">Erreur de syntaxe SQL</p>' : (inj ? '<p class="bad">La condition est toujours vraie : toute la table fuit !</p>' : '') + show(inj ? USERS : safe));
-    $('.b', el).innerHTML = pre(`SELECT * FROM users WHERE email = ?\n// ? = ${P(v.e)}`, true) + '<p class="ok">La saisie reste une simple valeur.</p>' + show(safe);
+    $('.a', el).innerHTML = pre(`SELECT * FROM users WHERE email = '${v.e}'`, true) + (broken ? '<p class="bad">Erreur de syntaxe SQL</p>' : (inj ? '<p class="bad">Condition toujours vraie : toute la table fuit.</p>' : '') + show(inj ? USERS : safe));
+    $('.b', el).innerHTML = pre(`SELECT * FROM users WHERE email = ?\n// ? = ${P(v.e)}`, true) + '<p class="ok">La saisie reste une valeur.</p>' + show(safe);
   });
 },
 crud(el) {
@@ -968,14 +856,6 @@ agg(el) {
     const rows = DATA.s.filter(d => (!v.c || d.country === v.c) && d.nb_excursions >= h).map(d => [d.name, d.country, d.nb_excursions]);
     $('.a', el).innerHTML = pre(`SELECT d.name, d.country, COUNT(ed.excursion_id) AS nb_excursions\nFROM destinations d\nLEFT JOIN excursion_destinations ed ON ed.destination_id = d.id\n${v.c ? `WHERE d.country = '${v.c}'\n` : ''}GROUP BY d.id, d.name, d.country\n${h ? `HAVING COUNT(ed.excursion_id) >= ${h}\n` : ''}ORDER BY nb_excursions DESC, d.name;`) + table(['name','country','nb_excursions'], rows); });
 },
-tx(el) {
-  el.innerHTML = `<div class="row"><label class="check"><input type="checkbox" data-k="t" checked>Utiliser une transaction</label><label class="check"><input type="checkbox" data-k="f" checked>La 2e opération échoue</label><button class="btn">Enregistrer</button></div><div class="live">Prêt.</div>`;
-  $('.btn', el).onclick = () => { const {t, f} = vals(el);
-    let log = (t ? '$pdo->beginTransaction();\n' : '') + "create('excursions', $data);              // ✓\nsaveExcursionDestinations($id, $ids);     // " + (f ? '✗ erreur' : '✓');
-    if (t) log += f ? '\n$pdo->rollBack();' : '\n$pdo->commit();';
-    const msg = !f ? '<span class="ok">Excursion et destinations enregistrées.</span>' : t ? '<span class="ok">Tout est annulé : la base reste cohérente.</span>' : '<span class="bad">Une excursion orpheline, sans destination, reste en base.</span>';
-    $('.live', el).innerHTML = pre(log) + `<p style="margin:10px 0 0">${msg}</p>`; };
-},
 race(el) {
   el.innerHTML = `<p>Il reste <b>1 place</b>. Omar et Hana cliquent sur « Réserver » au même instant.</p>` + seg(['Sans verrou', 'Avec FOR UPDATE'], 1) + '<div class="live"></div>';
   const draw = lock => { $('.live', el).innerHTML = pre(lock ? "Omar : SELECT ... FOR UPDATE  // 1 place, verrou pris\nHana : SELECT ... FOR UPDATE  // attend...\nOmar : INSERT + COMMIT        // 0 place\nHana : obtient le verrou      // 0 place\nHana : refus" : "Omar : lit 1 place libre\nHana : lit 1 place libre\nOmar : INSERT\nHana : INSERT", true) +
@@ -989,61 +869,23 @@ trigger(el) {
 }
 };
 
-/* Démonstrations complémentaires pour les fonctions restantes */
-const extra = (name, o) => Object.assign(FUNCS.find(f => f.name === name), o);
-DEMOS.store = el => {
-  let s = null;
-  el.innerHTML = `<div class="row"><label>Valeur<input type="text" value="salma@tripmate.test"></label><button class="btn">saveFormValues()</button><button class="btn ghost">clearFormValues()</button></div><div class="a"></div>`;
-  const draw = () => $('.a', el).innerHTML = pre('$_SESSION = ' + P(s ? {form_values:s} : []) + `\nformValue('email'); // ${P(s ? s.email : '')}`);
-  $('.btn', el).onclick = () => { s = {email:$('input', el).value}; draw(); }; $('.ghost', el).onclick = () => { s = null; draw(); }; draw();
-};
-DEMOS.errs = el => {
-  let s = null;
-  el.innerHTML = `<div class="row"><button class="btn">saveFormErrors()</button><button class="btn ghost">getFormErrors()</button></div><div class="a"></div>`;
-  const draw = log => $('.a', el).innerHTML = pre(log + '\n\n$_SESSION = ' + P(s ? {form_errors:s} : []));
-  $('.btn', el).onclick = () => { s = {email:'Adresse e-mail invalide.'}; draw('saveFormErrors($errors);'); };
-  $('.ghost', el).onclick = () => { const r = s || []; s = null; draw('getFormErrors(); // renvoie\n' + P(r)); }; draw('// Départ');
-};
-DEMOS.conn = el => {
-  let n = 0, log = [];
-  el.innerHTML = `<div class="row"><button class="btn">getDbConnection()</button><button class="btn ghost">Nouvelle requête HTTP</button></div><div class="a"></div>`;
-  const draw = () => $('.a', el).innerHTML = pre(log.join('\n') || '// static $pdo = null');
-  $('.btn', el).onclick = () => { log.push(`Appel ${++n} : ` + (n === 1 ? 'new PDO(...) → connexion ouverte' : 'réutilise la même connexion')); log = log.slice(-6); draw(); };
-  $('.ghost', el).onclick = () => { n = 0; log = []; draw(); }; draw();
-};
-extra('clearFormValues', {demo:'store'}); extra('saveFormErrors', {demo:'errs'}); extra('getFormErrors', {demo:'errs'});
-extra('getDbConnection', {demo:'conn'}); extra('registerUser', {demo:'hash'}); extra('excursionBaseQuery', {demo:'join'});
-const userOpts = USERS.map(u => u.id + ' - ' + u.display_name);
-extra('queryAll', {play:[['p','Prix inférieur à','100']], run:v => `queryAll('SELECT title, price FROM excursions WHERE price < ?', [${P(v.p)}]);\n\n` + (isNum(v.p) ? P(EXC.filter(e => e.price < +v.p).map(e => ({title:e.title, price:e.price}))) : 'PDOException : valeur numérique attendue')});
-extra('queryOne', {play:[['id','id','99']], run:v => `queryOne('SELECT id, email FROM users WHERE id = ?', [${P(v.id)}]);\n\n` + P((u => u ? {id:u.id, email:u.email} : null)(byId(USERS, v.id)))});
-extra('getDestinations', {play:[['o','Ordre',['ORDER BY name','Sans ORDER BY']]], run:v => '// Noms obtenus (extrait)\n' + P((v.o[0] === 'O' ? [...DEST].sort((a, b) => a.name.localeCompare(b.name)) : DEST).slice(0, 6).map(d => d.name))});
-extra('getMemberReservations', {play:[['u','Membre',[userOpts[1], ...userOpts.filter((_, i) => i !== 1)]]], run:v => P(RES.filter(r => r.user_id === parseInt(v.u)).reverse().map(r => ({id:r.id, status:r.status, title:byId(EXC, r.excursion_id).title})))});
-extra('getActiveReservation', {play:[['u','Membre',[userOpts[3], ...userOpts.filter((_, i) => i !== 3)]],['e','Id excursion','3']], run:v => P(RES.find(r => r.user_id === parseInt(v.u) && r.excursion_id == v.e && r.status !== 'annulee') || null) + '\n// Lina a une réservation annulée pour l’excursion 3. Essaie 1.'});
-extra('statsByCountry', {play:[['d','Avec DISTINCT ?',['oui','non']]], run:v => P(['Espagne','Maroc','Portugal'].map(c => { const list = EXC.flatMap(e => { const n = e.dest.filter(d => byId(DEST, d).country === c).length; return Array(v.d === 'oui' ? Math.min(n, 1) : n).fill(e.price); });
+Object.assign(FUNCS.find(f => f.name === 'statsByCountry'), {play:[['d','Avec DISTINCT ?',['oui','non']]], run:v => P(['Espagne','Maroc','Portugal'].map(c => { const list = EXC.flatMap(e => { const n = e.dest.filter(d => byId(DEST, d).country === c).length; return Array(v.d === 'oui' ? Math.min(n, 1) : n).fill(e.price); });
   return {country:c, nb_excursions:list.length, prix_moyen:(list.reduce((a, b) => a + b, 0) / list.length).toFixed(2)}; }))});
 
 /* ---------- Application ---------- */
-const LEVELS = [
-  {n:'Découverte', d:'Je fais mes premiers pas dans le code.', h:'Des mots simples, une image de la vie courante, le code expliqué ligne par ligne et une démo.'},
-  {n:'Exploration', d:'J’ai quelques repères et je veux avancer.', h:'L’explication complète, le code commenté, un exemple et les pièges à éviter.'},
-  {n:'Pratique', d:'Je suis à l’aise et je veux m’entraîner.', h:'L’essentiel, les pièges et un exercice à faire dans le projet.'},
-  {n:'Défi', d:'Je veux aller plus loin.', h:'Les notions avancées, la sécurité et des défis plus exigeants.'}
-];
 const FILES = {[H]:'Outils (helpers)', [V]:'Validation', 'database/connection.php':'Connexion', [C]:'CRUD', [A]:'Comptes', [Q]:'Requêtes métier'};
 const CATS = [...new Set(CONCEPTS.map(c => c.cat))];
 const store = {
   get(k, d) { try { const v = localStorage.getItem('tmguide.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('tmguide.' + k, JSON.stringify(v)); } catch (e) {} }
 };
-let level = store.get('level', 1);
 let done = new Set(store.get('done', []));
 const main = $('#main'), side = $('#side');
 const ALL = [...CONCEPTS.map(c => ({key:'c/' + c.id, label:c.title, c})), ...FUNCS.map(f => ({key:'f/' + f.name, label:f.name + '()', f}))];
 const sig = f => (SRC[f.name] || {}).sig || f.name + '(' + f.params.map(p => p[0]).join(', ') + ')';
-const note = (cls, t, body) => `<div class="note ${cls}"><b class="t">${t}</b>${body}</div>`;
-const card = (t, body, cls='') => `<section class="card ${cls}"><h2>${t}</h2>${body}</section>`;
+const note = (cls, t, body) => body ? `<div class="note ${cls}"><b class="t">${t}</b>${body}</div>` : '';
+const card = (t, body, cls='') => `<section class="card ${cls}">${t ? `<h2>${t}</h2>` : ''}${body}</section>`;
 const more = (t, body, open) => `<details class="more"${open ? ' open' : ''}><summary>${t}</summary>${body}</details>`;
-const show = (cond, t, body) => cond ? body : more(t, body);
 const fnLink = n => `<a class="tag" href="#f/${n}">${n}()</a>`;
 const route = () => decodeURIComponent(location.hash.slice(1)) || 'accueil';
 
@@ -1052,30 +894,24 @@ setTheme(store.get('theme', matchMedia('(prefers-color-scheme: dark)').matches ?
 $('#themeBtn').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
 $('#menuBtn').onclick = e => { e.stopPropagation(); side.classList.toggle('open'); };
 
-function drawLevels() { $('#levels').innerHTML = LEVELS.map((l, i) => `<button data-l="${i}" aria-pressed="${i === level}" title="${l.d}">${l.n}</button>`).join(''); }
-function setLevel(l) { level = l; store.set('level', l); drawLevels(); render(false); }
-
 function drawSide() {
   const r = route(), open = $$('details', side).filter(d => d.open).map(d => d.dataset.g), first = !side.innerHTML, top = side.scrollTop;
-  const link = (key, label, lvl, fn) => `<a href="#${key}" class="${fn ? 'fn ' : ''}${r === key ? 'active ' : ''}${done.has(key) ? 'done ' : ''}${lvl > level + 1 ? 'off' : ''}"><span class="dot"></span>${esc(label)}</a>`;
+  const link = (key, label, fn) => `<a href="#${key}" class="${fn ? 'fn ' : ''}${r === key ? 'active ' : ''}${done.has(key) ? 'done ' : ''}"><span class="dot"></span>${esc(label)}</a>`;
   const group = (g, items, def) => `<details data-g="${esc(g)}"${(first ? def : open.includes(g)) || items.includes('active') ? ' open' : ''}><summary>${esc(g)}</summary>${items}</details>`;
   const pct = Math.round(done.size / ALL.length * 100);
   side.innerHTML = `<div class="progress">Progression : ${done.size} / ${ALL.length}<div class="bar"><i style="width:${pct}%"></i></div></div>` +
     `<a href="#accueil" class="${r === 'accueil' ? 'active' : ''}">🏠 Accueil</a><a href="#fonctions" class="${r === 'fonctions' ? 'active' : ''}">📚 Toutes les fonctions</a><a href="#natif" class="${r.startsWith('natif') ? 'active' : ''}">🧰 Fonctions natives</a><a href="#quiz" class="${r === 'quiz' ? 'active' : ''}">🎯 Quiz final</a>` +
-    CATS.map(c => group(c, CONCEPTS.filter(x => x.cat === c).map(x => link('c/' + x.id, x.title, x.lvl)).join(''), true)).join('') +
-    Object.entries(FILES).map(([file, g]) => group('ƒ ' + g, FUNCS.filter(f => f.file === file).map(f => link('f/' + f.name, f.name, f.lvl, true)).join(''), false)).join('');
+    CATS.map(c => group(c, CONCEPTS.filter(x => x.cat === c).map(x => link('c/' + x.id, x.title)).join(''), true)).join('') +
+    Object.entries(FILES).map(([file, g]) => group('ƒ ' + g, FUNCS.filter(f => f.file === file).map(f => link('f/' + f.name, f.name, true)).join(''), false)).join('');
   side.scrollTop = top;
 }
 
 function home() {
-  const path = CONCEPTS.filter(c => level === 3 ? c.lvl >= 1 : c.lvl <= level);
-  const next = path.find(c => !done.has('c/' + c.id)) || path[0];
-  return `<div class="hero"><svg viewBox="0 0 400 200" fill="#fff"><path d="M0 200 110 70l60 60 90-120 140 190z"/></svg><div class="eyebrow">Guide interactif</div><h1>Comprendre le code de TripMate</h1><p>${CONCEPTS.length} concepts, ${FUNCS.length} fonctions du projet et ${NATIVE.length} fonctions et mots-clés intégrés, avec des exemples que tu peux manipuler.</p><a class="btn" href="#c/${next.id}">${done.size ? 'Continuer' : 'Commencer'} : ${esc(next.title)} →</a></div>
-  <h2>Choisis ton parcours</h2><p class="lead">${LEVELS[level].h}</p>
-  <div class="grid">${LEVELS.map((l, i) => `<button class="tile" data-l="${i}" aria-pressed="${i === level}"><b>${l.n}</b><span>${l.d}</span></button>`).join('')}</div>
-  ${card('Ton parcours conseillé', `<ol class="steps">${path.map(c => `<li class="${done.has('c/' + c.id) ? 'done' : ''}"><a href="#c/${c.id}">${esc(c.title)}</a></li>`).join('')}</ol>`)}
-  <div class="grid"><a class="tile" href="#fonctions"><b>📚 Fonctions du projet</b><span>Rôle, paramètres, exemple et code source.</span></a><a class="tile" href="#natif"><b>🧰 Fonctions natives</b><span>PHP, PDO et SQL utilisés dans le projet.</span></a><a class="tile" href="#quiz"><b>🎯 Quiz final</b><span>10 questions adaptées à ton parcours.</span></a></div>
-  <p><small>Astuce : appuie sur <kbd>/</kbd> pour chercher. Ta progression est gardée dans ce navigateur. <a href="#" id="reset">Remettre à zéro</a></small></p>`;
+  const next = CONCEPTS.find(c => !done.has('c/' + c.id)) || CONCEPTS[0];
+  return `<div class="hero"><svg viewBox="0 0 400 200" fill="#fff"><path d="M0 200 110 70l60 60 90-120 140 190z"/></svg><div class="eyebrow">Guide interactif</div><h1>Comprendre le code de TripMate</h1><p>${CONCEPTS.length} concepts et ${FUNCS.length} fonctions expliqués.</p><a class="btn" href="#c/${next.id}">${done.size ? 'Continuer' : 'Commencer'} : ${esc(next.title)} →</a></div>
+  ${card('Sommaire', `<ol class="steps">${CONCEPTS.map(c => `<li class="${done.has('c/' + c.id) ? 'done' : ''}"><a href="#c/${c.id}">${esc(c.title)}</a></li>`).join('')}</ol>`)}
+  <div class="grid"><a class="tile" href="#fonctions"><b>📚 Fonctions du projet</b></a><a class="tile" href="#natif"><b>🧰 Fonctions natives</b></a><a class="tile" href="#quiz"><b>🎯 Quiz final</b></a></div>
+  <p><small><kbd>/</kbd> pour chercher · <a href="#" id="reset">Effacer la progression</a></small></p>`;
 }
 
 function quizHtml(q) { return `<div class="quiz"><p><b>${esc(q[0])}</b></p>${q[1].map((o, i) => `<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}<div class="fb" aria-live="polite"></div></div>`; }
@@ -1084,7 +920,7 @@ function bindQuiz(box, q, cb) {
     const ok = +b.dataset.i === q[2];
     $$('.opt', box).forEach((x, i) => { x.disabled = true; if (i === q[2]) x.classList.add('good'); });
     if (!ok) b.classList.add('wrong');
-    $('.fb', box).innerHTML = `<span class="${ok ? 'ok' : 'bad'}">${ok ? 'Bravo !' : 'Pas tout à fait.'}</span> ${esc(q[3])}`;
+    $('.fb', box).innerHTML = `<span class="${ok ? 'ok' : 'bad'}">${ok ? 'Exact.' : 'Raté.'}</span> ${esc(q[3])}`;
     cb(ok);
   });
 }
@@ -1094,85 +930,79 @@ function pager(key) {
   return `<div class="pager">${p ? `<a href="#${p.key}">← ${esc(p.label)}</a>` : '<span></span>'}<button class="btn ghost" id="doneBtn">${done.has(key) ? '✓ Compris' : 'Marquer comme compris'}</button>${n ? `<a href="#${n.key}">${esc(n.label)} →</a>` : '<span></span>'}</div>`;
 }
 
+const demoCard = () => card('À toi d’essayer', '<div id="demo"></div>', 'demo');
+
 function concept(c) {
-  const lines = card('Le code, ligne par ligne', `<p>Clique sur une ligne pour lire son explication.</p><div class="lines">${c.lines.map((l, i) => `<button data-i="${i}">${hl(l[0])}</button>`).join('')}</div><div class="explain" aria-live="polite"></div><button class="btn ghost" id="nextLine">Ligne suivante →</button>`);
-  const demo = card('À toi d’essayer', '<div id="demo"></div>', 'demo') + (c.id === 'transactions' ? card('Deux réservations en même temps', '<div id="demo2"></div>', 'demo') : '');
-  const ex = card('Un autre exemple', codebox(c.code, c.out));
   return `<div class="eyebrow">${c.cat}</div><h1>${esc(c.title)}</h1><p class="lead">${c.simple}</p>` +
-    (level <= 1 ? note('analogy', 'Imagine…', `<p>${c.analogy}</p>`) : '') +
-    (level === 0 ? lines + demo + more('Voir l’explication détaillée', card('Comment ça marche', `<p>${c.explain}</p>`) + ex)
-      : card('Comment ça marche', `<p>${c.explain}</p>`) + (level === 1 ? lines + ex : ex) + demo + (level > 1 ? more('Revoir le code ligne par ligne', lines) : '')) +
-    show(level >= 1, 'Voir le piège à éviter', note('pitfall', 'Piège à éviter', `<p>${c.pitfall}</p>`)) +
-    show(level === 3, 'Pour aller plus loin', note('deep', 'Pour aller plus loin', `<p>${c.deep}</p>`)) +
-    show(level >= 2, 'Voir l’exercice', note('', 'Exercice dans le projet', `<p>${c.task}</p>`)) +
-    card('Vérifie que tu as compris', quizHtml(c.quiz)) +
-    `<div class="tags"><b>Fonctions liées :</b> ${c.fns.map(fnLink).join('')}</div>` + pager('c/' + c.id);
+    card('', `<p>${c.explain}</p>` + (c.code ? codebox(c.code, c.out) : '') + (c.code2 ? codebox(c.code2, c.out2) : '')) +
+    (c.demo ? demoCard() : '') +
+    note('pitfall', 'Piège :', c.pitfall) + note('', 'Exercice :', c.task) +
+    (c.quiz ? card('Quiz', quizHtml(c.quiz)) : '') +
+    `<div class="tags">${c.fns.map(fnLink).join('')}</div>` + pager('c/' + c.id);
 }
 
 function func(f) {
   const s = SRC[f.name] || {src:'', use:[]}, rel = CONCEPTS.filter(c => c.fns.includes(f.name));
   const calls = FUNCS.filter(g => g !== f && new RegExp('\\b' + g.name + '\\(').test(s.src));
-  const params = f.params.length ? `<div class="tbl"><table><tr><th>Paramètre</th><th>Rôle</th></tr>${f.params.map(p => `<tr><td><code>${esc(p[0])}</code></td><td>${esc(p[1])}</td></tr>`).join('')}</table></div>` : '<p>Cette fonction n’a besoin d’aucun paramètre.</p>';
-  return `<div class="eyebrow">${FILES[f.file]} · ${f.file}</div><h1 class="sig">${esc(sig(f))}</h1><p class="lead">${esc(f.desc)}</p>` +
-    (f.tip ? note('', 'Bon à savoir', `<p>${esc(f.tip)}</p>`) : '') +
-    card('Ce qu’elle reçoit et ce qu’elle renvoie', params + `<p><b>Renvoie :</b> ${esc(f.ret)}</p>`) +
-    card('Exemple', codebox(f.ex, f.out)) +
-    card('À toi d’essayer', '<div id="demo"></div><p style="margin-top:10px"><small>Simulation dans le navigateur, avec les données de test du projet.</small></p>', 'demo') +
-    more('Voir le code source', codebox(s.src), level >= 2) +
-    card('Où est-elle utilisée ?', s.use.length ? `<div class="tbl"><table class="use">${s.use.map(u => `<tr><td><b>${esc(u[0])}</b><br><small>ligne ${u[2]}${u[1] > 1 ? ` · ${u[1]} appels` : ''}</small></td><td><code>${esc(u[3])}</code></td></tr>`).join('')}</table></div>` : '<p>Aucun appel direct.</p>') +
-    (calls.length ? `<p class="tags"><b>Elle appelle :</b> ${calls.map(g => fnLink(g.name)).join('')}</p>` : '') +
-    (rel.length ? `<p class="tags"><b>Concepts liés :</b> ${rel.map(c => `<a class="tag" href="#c/${c.id}">${esc(c.title)}</a>`).join('')}</p>` : '') + pager('f/' + f.name);
+  const params = f.params.length ? `<ul class="params">${f.params.map(p => `<li><code>${esc(p[0])}</code> ${esc(p[1])}</li>`).join('')}</ul>` : '';
+  const ret = f.ret === 'Rien.' ? '' : `<p><b>Renvoie :</b> ${esc(f.ret)}</p>`;
+  const uses = `<div class="tbl"><table class="use">${s.use.map(u => `<tr><td><b>${esc(u[0])}</b><br><small>ligne ${u[2]}${u[1] > 1 ? ` · ${u[1]} appels` : ''}</small></td><td><code>${esc(u[3])}</code></td></tr>`).join('')}</table></div>`;
+  return `<div class="eyebrow">${f.file}</div><h1 class="sig">${esc(sig(f))}</h1><p class="lead">${esc(f.desc)}</p>` +
+    card('', params + ret + codebox(f.ex, f.out)) +
+    (f.demo || f.play ? demoCard() : '') +
+    more('Code source', codebox(s.src)) +
+    (s.use.length ? more(`Utilisée dans ${s.use.length} fichier${s.use.length > 1 ? 's' : ''}`, uses, s.use.length <= 2) : '') +
+    (calls.length ? `<p class="tags"><b>Appelle :</b> ${calls.map(g => fnLink(g.name)).join('')}</p>` : '') +
+    (rel.length ? `<p class="tags"><b>Concepts :</b> ${rel.map(c => `<a class="tag" href="#c/${c.id}">${esc(c.title)}</a>`).join('')}</p>` : '') + pager('f/' + f.name);
 }
 
 function funcList() {
-  return `<h1>Toutes les fonctions</h1><p class="lead">Les ${FUNCS.length} fonctions écrites pour TripMate.</p><div class="row"><label>Filtrer<input type="text" id="ff" placeholder="ex. validate"></label></div>` +
+  return `<h1>Toutes les fonctions</h1><div class="row"><label>Filtrer<input type="text" id="ff" placeholder="ex. validate"></label></div>` +
     Object.entries(FILES).map(([file, g]) => `<div class="grp"><h2>${g} <small style="color:var(--muted)">${file}</small></h2><div class="chips">${FUNCS.filter(f => f.file === file).map(f => `<a href="#f/${f.name}" title="${esc(f.desc)}" data-s="${norm(f.name + ' ' + f.desc)}" class="${done.has('f/' + f.name) ? 'done' : ''}">${f.name}</a>`).join('')}</div></div>`).join('');
 }
 
 function native(target) {
   const groups = [...new Set(NATIVE.map(n => n[0]))];
-  return `<h1>Fonctions natives</h1><p class="lead">Les fonctions fournies par PHP, PDO, PostgreSQL et JavaScript qu’on retrouve dans le projet.</p><div class="row"><label>Filtrer<input type="text" id="nf" placeholder="ex. trim"></label></div>` +
-    seg(['Tout', ...groups]) + NATIVE.map((n, i) => `<section class="card native${n[1] === target ? ' hit' : ''}" data-g="${n[0]}" data-s="${norm(n.join(' '))}"><span class="tag">${n[0]}</span><h3>${esc(n[1])}</h3><p>${esc(n[2])}</p>${codebox(n[3], n[4])}</section>`).join('');
+  return `<h1>Fonctions natives</h1><div class="row"><label>Filtrer<input type="text" id="nf" placeholder="ex. trim"></label></div>` +
+    seg(['Tout', ...groups]) + groups.map(g => `<div class="grp"><h2>${g}</h2><div class="tbl"><table>` +
+      NATIVE.filter(n => n[0] === g).map(n => `<tr class="native${n[1] === target ? ' hit' : ''}" data-g="${n[0]}" data-s="${norm(n.join(' '))}"><td><b>${esc(n[1])}</b><div>${esc(n[2])}</div></td><td><code>${esc(n[3])}</code><br><span class="res">→ ${esc(n[4])}</span></td></tr>`).join('') +
+      '</table></div></div>').join('');
 }
 
 function bigQuiz() {
-  let pool = CONCEPTS.filter(c => level === 3 || c.lvl <= level + 1).sort(() => Math.random() - .5).slice(0, 10), i = 0, score = 0, missed = [];
+  const pool = CONCEPTS.filter(c => c.quiz).map(c => [Math.random(), c]).sort((a, b) => a[0] - b[0]).map(p => p[1]).slice(0, 10), missed = [];
+  let i = 0, score = 0;
   const draw = () => {
     if (i === pool.length) {
-      main.innerHTML = `<h1>Résultat</h1>` + card('Ton score', `<div class="score">${score} / ${pool.length}</div><p>${score >= 8 ? 'Excellent travail !' : score >= 5 ? 'Bien joué, encore un petit effort.' : 'Continue, chaque essai te fait progresser.'}</p>` + (missed.length ? `<p>À revoir :</p><ul>${missed.map(c => `<li><a href="#c/${c.id}">${esc(c.title)}</a></li>`).join('')}</ul>` : '') + '<button class="btn" id="again">Rejouer</button>');
+      main.innerHTML = `<h1>Résultat</h1>` + card('', `<div class="score">${score} / ${pool.length}</div>` + (missed.length ? `<p>À revoir :</p><ul>${missed.map(c => `<li><a href="#c/${c.id}">${esc(c.title)}</a></li>`).join('')}</ul>` : '') + '<button class="btn" id="again">Rejouer</button>');
       $('#again').onclick = bigQuiz; return;
     }
     const c = pool[i];
-    main.innerHTML = `<div class="eyebrow">Question ${i + 1} sur ${pool.length}</div><h1>${esc(c.title)}</h1><div class="bar" style="margin-bottom:20px"><i style="width:${i / pool.length * 100}%"></i></div>` + card('Choisis une réponse', quizHtml(c.quiz) + '<button class="btn hidden" id="nq" style="margin-top:14px">Suivant →</button>');
+    main.innerHTML = `<div class="eyebrow">Question ${i + 1} sur ${pool.length}</div><h1>${esc(c.title)}</h1><div class="bar" style="margin-bottom:20px"><i style="width:${i / pool.length * 100}%"></i></div>` + card('', quizHtml(c.quiz) + '<button class="btn hidden" id="nq" style="margin-top:14px">Suivant →</button>');
     bindQuiz($('.quiz'), c.quiz, ok => { if (ok) score++; else missed.push(c); $('#nq').classList.remove('hidden'); $('#nq').focus(); });
     $('#nq').onclick = () => { i++; draw(); };
   };
   draw();
 }
 
-function mountDemo(el, key) { DEMOS[key](el); }
 function render(scroll=true) {
   const r = route(), [kind, id] = [r.split('/')[0], r.slice(r.indexOf('/') + 1)];
   const c = kind === 'c' && CONCEPTS.find(x => x.id === id), f = kind === 'f' && FUNCS.find(x => x.name === id);
   if (c) {
     main.innerHTML = concept(c);
-    const ls = $$('.lines button', main); let cur = 0;
-    const pick = i => { cur = i; ls.forEach((b, j) => b.classList.toggle('on', i === j)); $('.explain').textContent = c.lines[i][1] || (c.lines[i][0].trim().startsWith('//') ? 'Un commentaire : il sert au lecteur, PHP l’ignore.' : 'Délimite ou complète le bloc.'); };
-    ls.forEach((b, i) => b.onclick = () => pick(i));
-    $('#nextLine').onclick = () => { let n = (cur + 1) % ls.length; while (!c.lines[n][1]) n = (n + 1) % ls.length; pick(n); };
-    pick(0); mountDemo($('#demo'), c.demo); if ($('#demo2')) mountDemo($('#demo2'), 'race');
-    bindQuiz($('.quiz'), c.quiz, ok => ok && mark(r));
+    if (c.demo) DEMOS[c.demo]($('#demo'));
+    if (c.quiz) bindQuiz($('.quiz'), c.quiz, ok => ok && mark(r));
   } else if (f) {
     main.innerHTML = func(f);
     const el = $('#demo');
-    if (f.demo) mountDemo(el, f.demo);
-    else { el.innerHTML = `<div class="row">${f.play.map(p => field(...p)).join('')}</div><div class="a" aria-live="polite"></div>`; onInput(el, v => $('.a', el).innerHTML = pre(f.run(v), true)); }
+    if (f.demo) DEMOS[f.demo](el);
+    else if (f.play) { el.innerHTML = `<div class="row">${f.play.map(p => field(...p)).join('')}</div><div class="a" aria-live="polite"></div>`; onInput(el, v => $('.a', el).innerHTML = pre(f.run(v), true)); }
   } else if (kind === 'fonctions') {
     main.innerHTML = funcList();
     $('#ff').oninput = e => { const q = norm(e.target.value); $$('.chips a').forEach(a => a.classList.toggle('hidden', !a.dataset.s.includes(q))); $$('.grp').forEach(g => g.classList.toggle('hidden', !$('a:not(.hidden)', g))); };
   } else if (kind === 'natif') {
     main.innerHTML = native(r.includes('/') ? id : ''); let g = 0; const groups = ['', ...new Set(NATIVE.map(n => n[0]))];
-    const filt = () => { const q = norm($('#nf').value); $$('.native').forEach(n => n.classList.toggle('hidden', (g && n.dataset.g !== groups[g]) || !n.dataset.s.includes(q))); };
+    const filt = () => { const q = norm($('#nf').value); $$('.native').forEach(n => n.classList.toggle('hidden', (g && n.dataset.g !== groups[g]) || !n.dataset.s.includes(q))); $$('.grp').forEach(x => x.classList.toggle('hidden', !$('.native:not(.hidden)', x))); };
     $('#nf').oninput = filt; onSeg(main, i => { g = i; filt(); });
   } else if (kind === 'quiz') bigQuiz();
   else {
@@ -1216,7 +1046,6 @@ q.onkeydown = e => {
 res.onclick = closeSearch;
 document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); } });
 document.addEventListener('click', e => {
-  const l = e.target.closest('[data-l]'); if (l) setLevel(+l.dataset.l);
   const cp = e.target.closest('.copy');
   if (cp) {
     const text = $('pre', cp.parentNode).textContent;
@@ -1227,7 +1056,7 @@ document.addEventListener('click', e => {
   if (!e.target.closest('aside')) side.classList.remove('open');
 });
 addEventListener('hashchange', () => render());
-drawLevels(); render();
+render();
 new ResizeObserver(() => document.documentElement.style.setProperty('--top', $('.top').offsetHeight + 'px')).observe($('.top'));
 </script>
 </body>
