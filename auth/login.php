@@ -1,127 +1,64 @@
-<?php 
-session_start(); 
+<?php
+// Formulaire de connexion. Il est traité par auth.php.
+require_once __DIR__ . '/../includes/helpers.php';
+requireGuest();
+
+$errors = getFormErrors();
+$error = getFlash('error');
+$success = getFlash('success');
 ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Connexion | SkillSwap</title>
+    <title>Connexion | TripMate</title>
     <link rel="stylesheet" href="../public/css/auth.css">
 </head>
-
 <body class="auth-page">
-
     <section class="auth-left">
-        <a href="../public/index.php" class="auth-brand">
-            Skill<span>Swap.</span>
-        </a>
-
+        <a href="../public/index.php" class="auth-brand">Trip<span>Mate.</span></a>
         <div class="auth-presentation">
-            <span class="auth-tag">LA COMMUNAUTÉ DU PARTAGE</span>
-
-            <h1>Vos compétences ont de la valeur.</h1>
-
-            <p>
-                Rejoignez une communauté où chacun peut apprendre,
-                partager son savoir et transmettre ses compétences.
-            </p>
-
-            <div class="auth-quote">
-                <span>«</span>
-                Apprendre ensemble, progresser ensemble.
-            </div>
+            <span class="auth-tag">AGENCE LOCALE</span>
+            <h1>Partez plus loin, réservez plus simple.</h1>
+            <p>Connectez-vous pour publier vos excursions, suivre les participants et gérer vos réservations.</p>
         </div>
-
-        <div class="auth-left-footer">
-            SKILLSWAP — LE SAVOIR SE PARTAGE.
-        </div>
+        <div class="auth-left-footer">TRIPMATE — ORGANISER, EXPLORER, PARTAGER.</div>
     </section>
 
     <section class="auth-right">
-
         <div class="auth-form-container">
-
-            <a href="../public/index.php" class="mobile-brand">
-                Skill<span>Swap.</span>
-            </a>
-
+            <a href="../public/index.php" class="mobile-brand">Trip<span>Mate.</span></a>
             <div class="form-heading">
                 <span class="form-label">ESPACE MEMBRE</span>
-                <h2>Bon retour parmi nous.</h2>
-                <p>Connectez-vous pour continuer votre parcours.</p>
+                <h2>Bon retour.</h2>
+                <p>Connectez-vous pour continuer.</p>
             </div>
 
-              
+            <?php if ($success): ?><div class="form-message success-message"><?= escapeHtml($success) ?></div><?php endif; ?>
+            <?php if ($error): ?><div class="form-message error-message"><?= escapeHtml($error) ?></div><?php endif; ?>
+
             <form action="auth.php" method="POST" class="auth-form">
-
                 <div class="form-group">
-                    <label for="email">Adresse email</label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="exemple@email.com"
-                        value=""
-                        autocomplete="email"
-                        
-                    >
-
-                    <div>
-                        <span style="background-color: red;"> <?=  $_SESSION["login_errors"]["email"] ?? '' ?> </span>
-                    </div>
+                    <label for="email">Adresse e-mail</label>
+                    <input type="email" id="email" name="email" value="<?= escapeHtml(formValue('email')) ?>" autocomplete="email">
+                    <?php if (!empty($errors['email'])): ?><span class="field-error"><?= escapeHtml($errors['email']) ?></span><?php endif; ?>
                 </div>
-
                 <div class="form-group">
-                    <div class="label-row">
-                        <label for="password">Mot de passe</label>
-                    </div>
-
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Entrez votre mot de passe"
-                        autocomplete="current-password"
-                        
-                    >
-                     <div>
-                        <span style="background-color: red;"> <?=  $_SESSION["login_errors"]["password"] ?? '' ?> </span>
-                        
-                    </div>
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" name="password" autocomplete="current-password">
+                    <?php if (!empty($errors['password'])): ?><span class="field-error"><?= escapeHtml($errors['password']) ?></span><?php endif; ?>
                 </div>
-
-                 <div>
-                        <span style="background-color: red;"> <?=  $_SESSION["user_search"] ?? '' ?> </span>
-                        <span style="background-color: red;"> <?=  $_SESSION["user_ban"] ?? '' ?> </span>
-                </div>
-
-                <button type="submit" name="login_submit" class="submit-button">
-                    Se connecter
-                    <span>→</span>
-                </button>
-
+                <button type="submit" name="login_submit" class="submit-button">Se connecter <span>→</span></button>
             </form>
 
             <div class="form-footer">
                 <p>Vous n'avez pas encore de compte ?</p>
-                <a href="register.php" class="outline-button">
-                    Créer un compte
-                </a>
+                <a href="register.php" class="outline-button">Créer un compte</a>
             </div>
-
-            <a href="../public/index.php" class="back-link">
-                ← Retour à l'accueil
-            </a>
-
+            <a href="../public/index.php" class="back-link">← Retour aux excursions</a>
         </div>
-
     </section>
-
 </body>
 </html>
-<?php 
-unset($_SESSION["user_search"]);
-unset($_SESSION["login_errors"]);
-unset($_SESSION["user_ban"]);
-?>
+<?php clearFormValues(); ?>

@@ -1,93 +1,72 @@
 <?php
-session_start();
-require __DIR__ . '/../database/auth.php';
-require __DIR__ . '/validation.php';
+// ============================================================
+// Traite les formulaires de connexion et d'inscription.
+// Le nom du bouton cliqué indique quelle action faire.
+// ============================================================
 
+require_once __DIR__ . '/../includes/helpers.php';
+require_once __DIR__ . '/../database/auth.php';
+require_once __DIR__ . '/../includes/validation.php';
 
-if (!$_SERVER["REQUEST_METHOD"] == 'POST') {
-  redirect('login.php');
-  exit();
-}
-
-
-if (isset($_POST["login_submit"])) {
-  $login_data = [
-    'email' => $_POST['email'],
-    'password' => $_POST['password']
-  ];
-
-  $errors = validateLoginData($login_data);
-
-  if (!empty($errors)) {
-    setSessionAndRedirect("login_errors", $errors, 'login.php');
-  }
-
-  $user = getUserByEmail($login_data['email']);
-
-  if (is_null($user) || !password_verify($login_data['password'], $user["password_hash"])) {
-    setSessionAndRedirect("user_search", " User is not found using this email and password !", "login.php");
-  }
-
-
-  if(!$user['is_active'] || $user['is_banned'] ){
-     setSessionAndRedirect("user_ban", "User account is no longer active, please contact your admin !", "login.php");
-  }
-
-  $_SESSION["user"]  = $user;
-
-  redirectBasedOnRole($user["role"]);
-
-  // var_dump($user);
-}
-
-
-if (isset($_POST["register_submit"])) {
-   
-  $register_data = [
-    'email' => $_POST['email'],
-    'password' => $_POST['password'],
-    'display_name' => $_POST['username'],
-    'password_hash' => ''
-  ];
-
-  $errors = validateRegisterData($register_data);
-
-  if (!empty($errors)) {
-    setSessionAndRedirect("register_errors", $errors, 'register.php');
-  }
-
-  $register_data['password_hash'] = password_hash($register_data['password'], PASSWORD_DEFAULT);
-
-  $is_created = registerUser($register_data);
-
-  if($is_created){
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     redirect('login.php');
-  }
-
 }
 
+// ---------------- Connexion ----------------
+if (isset($_POST['login_submit'])) {
+    $data = [
+        'email' => trim($_POST['email'] ?? ''),
+        'password' => $_POST['password'] ?? '',
+    ];
 
+    // 1. Vérifier la saisie
+    $errors = validateLoginData($data);
+    if (!empty($errors)) {
+        saveFormValues($data);
+        saveFormErrors($errors);
+        redirect('login.php');
+    }
 
+    // 2. Chercher le compte et comparer le mot de passe avec son hash
+    $user = getUserByEmail($data['email']);
+    if (!$user || !password_verify($data['password'], $user['password_hash'])) {
+        saveFormValues($data);
+        setFlash('error', 'E-mail ou mot de passe incorrect.');
+        redirect('login.php');
+    }
 
-function setSessionAndRedirect($key, $value, $redirect)
-{
-  $_SESSION[$key] = $value;
-  redirect($redirect);
-  exit();
+    // 3. Connecter l'utilisateur
+    loginUser($user);
+    setFlash('success', 'Connexion réussie.');
+    redirect('/public/index.php');
 }
 
-function redirect($redirect){
-    header('Location: ' . $redirect);
+// ---------------- Inscription ----------------
+if (isset($_POST['register_submit'])) {
+    $data = [
+        'display_name' => trim($_POST['display_name'] ?? ''),
+        'email' => trim($_POST['email'] ?? ''),
+        'password' => $_POST['password'] ?? '',
+        'confirmation' => $_POST['confirmation'] ?? '',
+    ];
+
+    // 1. Vérifier la saisie
+    $errors = validateRegisterData($data);
+    if (empty($errors['email']) && emailExists($data['email'])) {
+        $errors['email'] = 'Cette adresse e-mail est déjà utilisée.';
+    }
+
+    if (!empty($errors)) {
+        saveFormValues($data);
+        saveFormErrors($errors);
+        redirect('register.php');
+    }
+
+    // 2. Créer le compte
+    registerUser($data['display_name'], $data['email'], $data['password']);
+
+    setFlash('success', 'Compte créé. Vous pouvez vous connecter.');
+    redirect('login.php');
 }
 
-
-function redirectBasedOnRole($role){
-  if($role == 'member'){
-    redirect('../pages/member/index.php');
-    exit();
-  }
-
-  redirect('../pages/admin/index.php');
-  exit();
-  
-}
+redirect('login.php');

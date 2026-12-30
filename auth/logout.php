@@ -1,7 +1,8 @@
 <?php
-session_start();
+// Déconnexion : on vide puis on détruit la session.
+require_once __DIR__ . '/../includes/helpers.php';
+
 $_SESSION = [];
-session_unset();
 session_destroy();
-header('Location: login.php');
-exit();
+
+redirect('login.php');

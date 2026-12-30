@@ -1,38 +1,37 @@
-
+# Lance les trois services du projet avec : docker compose up --build
 services:
+  # Site PHP : http://localhost:8080
   web:
     build: .
     ports:
       - "8080:80"
     volumes:
+      # Le dossier du projet est partagé avec le conteneur.
       - .:/var/www/html
-    environment:
-      DB_HOST: db
-      DB_PORT: 5432
-      DB_NAME: skillswap
-      DB_USER: skillswap_user
-      DB_PASS: skillswap_pass
+    env_file:
+      - .env
     depends_on:
       - db
 
+  # Base de données PostgreSQL
   db:
     image: postgres:16
-    environment:
-      POSTGRES_DB: skillswap
-      POSTGRES_USER: skillswap_user
-      POSTGRES_PASSWORD: skillswap_pass
+    env_file:
+      - .env
     volumes:
-      - db_data:/var/lib/postgresql/data
+      - tripmate_db_data:/var/lib/postgresql/data
       - ./database/sql/init.sql:/docker-entrypoint-initdb.d/01-init.sql
+
+  # Interface pour consulter la base : http://localhost:8081
   pgadmin:
     image: dpage/pgadmin4:latest
     ports:
       - "8081:80"
-    environment:
-      PGADMIN_DEFAULT_EMAIL: admin@astronight.com
-      PGADMIN_DEFAULT_PASSWORD: admin_pass
+    env_file:
+      - .env
     depends_on:
       - db
 
+# Le volume conserve les données quand les conteneurs s'arrêtent.
 volumes:
-  db_data:
+  tripmate_db_data:

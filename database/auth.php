@@ -1,59 +1,45 @@
 <?php
+// ============================================================
+// database/auth.php : requêtes sur la table users.
+// ============================================================
 
-require __DIR__ . '/connection.php';
+require_once __DIR__ . '/crud.php';
 
-
-
-function registerUser($data = [])
+// Crée un compte membre et renvoie son id.
+function registerUser($displayName, $email, $password)
 {
-    $pdo = getDbConnection();
-
-    if (empty($data)) {
-        return false;
-    }
-
-    try {
-        $sql = 'INSERT INTO users (display_name, email, password_hash) 
-            VALUES (:display_name, :email, :password_hash);';
-
-
-        $stmt = $pdo->prepare($sql);
-
-        $isInserted = $stmt->execute([
-            'display_name' => $data['display_name'],
-            'email' => $data['email'],
-            'password_hash' => $data['password_hash'],
-        ]);
-
-        return $isInserted;
-    } catch (PDOException $th) {
-        die($th->getMessage());
-    }
+    return create('users', [
+        'display_name' => $displayName,
+        'email' => $email,
+        // On enregistre une empreinte (hash), jamais le mot de passe.
+        'password_hash' => password_hash($password, PASSWORD_DEFAULT),
+        'role' => 'member',
+    ]);
 }
 
+// Cherche un utilisateur par e-mail, sans tenir compte des majuscules.
+function getUserByEmail($email)
+{
+    return queryOne('SELECT * FROM users WHERE lower(email) = lower(?)', [$email]);
+}
 
-function getUserByEmail($email = "") {
-    
-   try {
-        $pdo = getDbConnection();
+// Cherche un utilisateur par id, sans récupérer son mot de passe.
+function getUserById($id)
+{
+    return queryOne(
+        'SELECT id, display_name, email, role, registered_at FROM users WHERE id = ?',
+        [$id]
+    );
+}
 
-        if (empty($email)) {
-            return null;
-        }
+// Renvoie true si un autre compte utilise déjà cet e-mail.
+// $ignoredId sert dans le profil, pour ne pas compter son propre compte.
+function emailExists($email, $ignoredId = 0)
+{
+    $user = queryOne(
+        'SELECT id FROM users WHERE lower(email) = lower(?) AND id <> ?',
+        [$email, $ignoredId]
+    );
 
-        $sql = 'SELECT * FROM users WHERE email = :email;';
-
-        $stmt = $pdo->prepare($sql);
-
-        $stmt->execute(["email" => $email]);
-
-        if($stmt->rowCount()>0){
-            return $stmt->fetch();
-        }
-
-        return null; 
-   } catch (PDOException $th) {
-        die($th->getMessage());
-   }
-
+    return $user !== null;
 }
